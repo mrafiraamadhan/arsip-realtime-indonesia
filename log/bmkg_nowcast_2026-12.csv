@@ -7,3 +7,4 @@ run_utc,sumber,status,diminta,berhasil,gagal,baris,berkas,catatan
 2026-12-04T19:24:40+00:00,bmkg_nowcast,sebagian,11,9,2,9,arsip/bmkg_nowcast/2026/12/2026-12-04_1924Z.jsonl.gz,"11 aktif di feed, 9 baru; CKT20261204008(404); CBL20261204001(404)"
 2026-12-05T02:01:49+00:00,bmkg_nowcast,ok,5,5,0,5,arsip/bmkg_nowcast/2026/12/2026-12-05_0201Z.jsonl.gz,"5 aktif di feed, 5 baru; "
 2026-12-05T10:31:46+00:00,bmkg_nowcast,sebagian,24,11,13,11,arsip/bmkg_nowcast/2026/12/2026-12-05_1031Z.jsonl.gz,"24 aktif di feed, 11 baru; CPU20261205002(404); CKT20261205005(404); CSU20261205004(404); CGT20261205005(404); CLG20261205003(404); CSB20261205003(404); CNB20261205005(404); CJT20261205005(404); CBT20261205002(404); CBB20261205005(404); CAH20261205003(404); CRU20261205004(404); CSL20261205004(404)"
+2026-12-05T18:54:44+00:00,bmkg_nowcast,ok,11,11,0,11,arsip/bmkg_nowcast/2026/12/2026-12-05_1854Z.jsonl.gz,"11 aktif di feed, 11 baru; "
