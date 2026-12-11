@@ -9,3 +9,4 @@ run_utc,sumber,status,diminta,berhasil,gagal,baris,berkas,catatan
 2026-12-08T08:23:26+00:00,bmkg_gelombang_uji,gagal,2,1,1,0,arsip/bmkg_gelombang_uji/2026/12/2026-12-08_0823Z.json.gz,modelrun=403 baserun=- hs=- 0 byte
 2026-12-09T07:52:27+00:00,bmkg_gelombang_uji,gagal,2,1,1,0,arsip/bmkg_gelombang_uji/2026/12/2026-12-09_0752Z.json.gz,modelrun=403 baserun=- hs=- 0 byte
 2026-12-10T11:28:42+00:00,bmkg_gelombang_uji,gagal,2,0,1,0,arsip/bmkg_gelombang_uji/2026/12/2026-12-10_1128Z.json.gz,modelrun=HTTP 503 baserun=- hs=- 0 byte
+2026-12-11T12:13:21+00:00,bmkg_gelombang_uji,gagal,2,0,1,0,arsip/bmkg_gelombang_uji/2026/12/2026-12-11_1213Z.json.gz,modelrun=HTTP 503 baserun=- hs=- 0 byte
