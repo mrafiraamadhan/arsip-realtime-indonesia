@@ -362,7 +362,9 @@ def deteksi(v, hari, banjir=None, rendah=None, naik=None, puncak_min=None, relat
     with np.errstate(all="ignore"):
         mn_akhir = np.nanmin(v[tlast], 0)
     basah_baru = bisa & np.isfinite(mn_akhir) & (mn_akhir <= RENDAH) & (hari[-1] - akhir > PISAH)
-    return tanam, {"frak_air": frak_air, "nval": nval, "basah_baru": basah_baru, "medp": medp}
+    with np.errstate(all="ignore"):
+        p90 = np.nanpercentile(s, 90, axis=0)
+    return tanam, {"frak_air": frak_air, "nval": nval, "basah_baru": basah_baru, "medp": medp, "p90": p90}
 
 
 def tanggal_banjir(v, tgl):
@@ -442,6 +444,7 @@ def proses_blok(bid):
         print(f"  tanggal banjir terdeteksi: {daftar_banjir}", flush=True)
         tanam = np.full((len(sel), KMAKS), -1, "int16"); air = np.zeros(len(sel), "float32")
         nval = np.zeros(len(sel), "int16"); basah = np.zeros(len(sel), bool); medp = np.full(len(sel), np.nan, "float32")
+        p90 = np.full(len(sel), np.nan, "float32")
         for a in range(0, len(sel), 200_000):
             b = min(len(sel), a + 200_000)
             cc = c40[a:b]
@@ -449,11 +452,11 @@ def proses_blok(bid):
                                naik=np.where(cc, NAIK_PERTANIAN, NAIK), puncak_min=np.where(cc, PUNCAK_PERTANIAN, PUNCAK_MIN),
                                relatif=cc)
             tanam[a:b] = tn; air[a:b] = np.nan_to_num(info["frak_air"], nan=1)
-            nval[a:b] = info["nval"]; basah[a:b] = info["basah_baru"]; medp[a:b] = info["medp"]
+            nval[a:b] = info["nval"]; basah[a:b] = info["basah_baru"]; medp[a:b] = info["medp"]; p90[a:b] = info["p90"]
         del v
         lebih = nval > terbaik["nval"]
         terbaik["nval"] = np.where(lebih, nval, terbaik["nval"])
-        for nama, arr in (("tanam", tanam), ("frak_air", air), ("basah_baru", basah), ("medp", medp)):
+        for nama, arr in (("tanam", tanam), ("frak_air", air), ("basah_baru", basah), ("medp", medp), ("p90", p90)):
             hasil[nama] = arr if nama not in hasil else np.where(lebih[:, None] if arr.ndim == 2 else lebih, arr, hasil[nama])
         hasil["orbit"] = np.where(lebih, len(dipakai) + 1, hasil.get("orbit", np.zeros(len(sel), "int8"))).astype("int8")
         dipakai.append({"orbit": f"{k[0]}-{k[1]}", "tanggal_awal": tgl[0], "tanggal_akhir": tgl[-1],
@@ -473,7 +476,7 @@ def proses_blok(bid):
     ev = (hasil["tanam"][:, 0] >= 0) | hasil["basah_baru"]
     np.savez_compressed(f"{HASIL}/ringkas_{bid}.npz", bid=bid, bb=np.array(bb), sel=sel[ev].astype("int32"),
                         zona=zsel[ev].astype("int16"), tanam=hasil["tanam"][ev], basah_baru=hasil["basah_baru"][ev],
-                        medp=hasil["medp"][ev].astype("float16"), wc=wcs[ev].astype("uint8"),
+                        medp=hasil["medp"][ev].astype("float16"), p90=hasil["p90"][ev].astype("float16"), wc=wcs[ev].astype("uint8"),
                         orbit=hasil["orbit"][ev], pantau=pantau, pantau_wc40=pantau_wc40,
                         meta=json.dumps({"orbit": dipakai, "epoch": MULAI, "worldcover": wc is not None,
                                          "dibuat": datetime.now(timezone.utc).isoformat()}))
@@ -487,16 +490,33 @@ def proses_blok(bid):
 
 # ---------------------------------------------------------------- gabung
 SEDANG_MED = -15.5   # di luar lahan pertanian WorldCover: median VH harus <= ini dan >= 2 siklus tanam
+SEDANG_MED_BAWAH = -18.0   # ... dan >= ini (piksel didominasi air, mis. tambak, ditolak)
+SEDANG_PUNCAK = -15.0      # ... dan puncak tajuk (persentil 90 VH) >= ini
+SEDANG_KELAS = [20, 30, 90, 95]   # semak, rumput, rawa herba, mangrove/bekas mangrove (bukan hutan/lahan terbuka)
 
 
-def saring(tanam, wc, medp):
-    """Tingkat kepercayaan per piksel: 2 = tinggi (lahan pertanian WorldCover 2021, >= 1 siklus),
-    1 = sedang (di luar lahan pertanian, >= 2 siklus, median VH khas sawah; menangkap sawah baru),
-    0 = ditolak (rumput/rawa/hutan dengan 1 siklus = umumnya banjir sesaat di dataran banjir/gambut)."""
+# Zona hulu Mahakam (pembagian wilayah Pemkab Kukar: Tabang, Kenohan, Kembang Janggut, Kota Bangun, Muara Wis,
+# Muara Muntai) + Muara Kaman (lahan gambut). Dataran banjir, danau, dan gambut: banjir berulang meniru siklus padi.
+ZONA_HULU = {"6403060", "6403070", "6403080", "6403150", "6403160", "6403170", "6403180"}
+
+
+def saring(tanam, wc, medp, hulu=None, p90=None):
+    """Tingkat kepercayaan per piksel:
+      2 = tinggi : lahan pertanian WorldCover 2021, >= 1 siklus;
+      1 = sedang : di luar lahan pertanian tetapi semak/rumput/rawa/bekas mangrove, >= 2 siklus,
+                   median VH -18 s.d. -15,5 dB (bukan air dominan/tambak, bukan hutan) dan puncak tajuk
+                   (persentil 90) >= -15 dB -> kandidat sawah baru/pasang surut di luar peta 2021;
+      0 = ditolak: hutan/lahan terbuka (kawasan tambang), tambak, banjir sesaat.
+    Zona hulu Mahakam: hanya lahan pertanian, >= 2 siklus, median <= -16 dB."""
     nev = (tanam >= 0).sum(1)
     medp = medp.astype("float32")
     tinggi = (nev >= 1) & (wc == 40)
-    sedang = (nev >= 2) & (wc != 40) & (medp <= SEDANG_MED) & ~np.isin(wc, [50, 80])
+    sedang = (nev >= 2) & np.isin(wc, SEDANG_KELAS) & (medp <= SEDANG_MED) & (medp >= SEDANG_MED_BAWAH)
+    if p90 is not None:
+        sedang &= p90.astype("float32") >= SEDANG_PUNCAK
+    if hulu is not None:
+        tinggi = np.where(hulu, (nev >= 2) & (wc == 40) & (medp <= -16.0), tinggi)
+        sedang = np.where(hulu, False, sedang)
     return np.where(tinggi, 2, np.where(sedang, 1, 0)).astype("int8")
 
 
@@ -533,7 +553,8 @@ def gabung(sumber=None):
         Y = r * NB + yy; X = c * NB + xx
         lat = Y1 - (Y + 0.5) * RES
         ha = (RES * 111320 * np.cos(np.radians(lat))) * (RES * 110574) / 1e4
-        yakin = saring(tanam, wc, medp)
+        hulu = np.isin(zona, [i + 1 for i, p in enumerate(props) if p["kode_kec"] in ZONA_HULU])
+        yakin = saring(tanam, wc, medp, hulu, d["p90"] if "p90" in d.files else None)
         peta_yakin[Y, X] = np.where((tanam[:, 0] >= 0), yakin + 1, 0).astype("uint8")
         for t, kk in ((2, "ha_yakin_tinggi"), (1, "ha_yakin_sedang")):
             agg[kk] += np.bincount(zona, weights=ha * (yakin == t), minlength=nz)
@@ -606,6 +627,8 @@ def gabung(sumber=None):
                                              "AIR_FRAKSI": AIR_FRAKSI, "UMUR_PANEN": UMUR_PANEN, "RES": RES,
                                              "VEG_MED": VEG_MED, "PULIH_MAKS": PULIH_MAKS, "SAWAH_MED": SAWAH_MED,
                                              "BANJIR_DROP": BANJIR_DROP, "BANJIR_FRAK": BANJIR_FRAK, "SEDANG_MED": SEDANG_MED,
+                                             "ZONA_HULU": sorted(ZONA_HULU), "SEDANG_MED_BAWAH": SEDANG_MED_BAWAH,
+                                             "SEDANG_PUNCAK": SEDANG_PUNCAK, "SEDANG_KELAS": SEDANG_KELAS,
                                              "RENDAH_PERTANIAN": RENDAH_PERTANIAN, "NAIK_PERTANIAN": NAIK_PERTANIAN,
                                              "PUNCAK_PERTANIAN": PUNCAK_PERTANIAN},
                "dibuat": datetime.now(timezone.utc).isoformat()},
