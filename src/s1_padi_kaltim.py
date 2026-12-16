@@ -497,8 +497,45 @@ def gabung():
 
 
 # ---------------------------------------------------------------- diagnosa
+def baca_jrc(bb, grid):
+    """Kejadian air permukaan JRC GSW (0-100%, 1984-2021) pada kisi blok; None bila gagal."""
+    try:
+        import planetary_computer as pc
+        from pystac_client import Client
+        cat = Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
+        its = list(cat.search(collections=["jrc-gsw"], bbox=list(bb), max_items=10).items())
+        out = np.full((NB, NB), 255, "uint8")
+        for it in its:
+            with rasterio.open(pc.sign(it.assets["occurrence"].href)) as src:
+                tmp = np.full((NB, NB), 255, "uint8")
+                reproject(rasterio.band(src, 1), tmp, dst_transform=grid, dst_crs="EPSG:4326",
+                          resampling=Resampling.average, dst_nodata=255)
+                out = np.where(tmp != 255, tmp, out)
+        return out
+    except Exception as e:
+        print("JRC gagal:", type(e).__name__, str(e)[:200], flush=True)
+        return None
+
+
+def fitur_piksel(v, hari):
+    """Ciri pembeda per piksel: fraksi tanggal sangat basah, episode basah terpanjang (hari)."""
+    s = median3(v)
+    with np.errstate(all="ignore"):
+        f22 = np.nanmean(np.where(np.isfinite(s), s <= -22.0, np.nan), 0)
+        f20 = np.nanmean(np.where(np.isfinite(s), s <= -20.0, np.nan), 0)
+    T, N = v.shape
+    run = np.zeros(N); mulai = np.full(N, np.nan); terpanjang = np.zeros(N)
+    for t in range(T):
+        b = np.nan_to_num(s[t], nan=0) <= -20.0
+        mulai = np.where(b & np.isnan(mulai), hari[t], np.where(b, mulai, np.nan))
+        dur = np.where(b, hari[t] - mulai, 0)
+        terpanjang = np.maximum(terpanjang, np.nan_to_num(dur))
+    return f20, f22, terpanjang
+
+
 def diagnosa(bid, kec):
-    """Deret VH asli & corong aturan untuk kecamatan tertentu di satu blok (untuk menala ambang)."""
+    """Bandingkan ciri piksel terdeteksi per kecamatan (sawah vs dataran banjir) + contoh deret."""
+    global RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS
     r, c = map(int, bid.split("_"))
     bb = bb_blok(r, c)
     grid = from_origin(bb[0], bb[3], RES, RES)
@@ -507,53 +544,50 @@ def diagnosa(bid, kec):
     zona = rasterize([(f["geometry"], i + 1) for i, f in enumerate(fitur)], out_shape=(NB, NB),
                      transform=grid, fill=0, dtype="int16")
     sel = np.flatnonzero(np.isin(zona.ravel(), pilih))
+    jrc = baca_jrc(bb, grid)
     items = cari_item(bb)
     tutup, ntgl, k, its = pilih_orbit(items, bb)[0]
     VH, tgl, plat = baca_stack(sorted(its, key=lambda i: i.datetime), bb, grid)
     koreksi_tanggal(VH, zona)
     hari = np.array([(date.fromisoformat(t) - EPOCH).days for t in tgl])
     v = VH.reshape(len(tgl), -1)[:, sel].astype("float32")
-    with np.errstate(all="ignore"):
-        q = np.nanpercentile(v, [5, 50, 95], axis=0)
-    amp = q[2] - q[0]
-    out = {"blok": bid, "orbit": f"{k}", "n_tanggal": len(tgl), "n_piksel": int(len(sel)),
-           "amp_ge": {str(a): int((amp >= a).sum()) for a in (3, 4, 5, 6, 7, 8)},
-           "p5_persentil_amp6": np.nanpercentile(q[0][amp >= 6], [10, 25, 50, 75, 90]).round(2).tolist() if (amp >= 6).any() else [],
-           "p95_persentil_amp6": np.nanpercentile(q[2][amp >= 6], [10, 25, 50, 75, 90]).round(2).tolist() if (amp >= 6).any() else []}
-    global RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS
+    del VH
+    tn, _ = deteksi(v, hari)
     asli = (RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS)
-    varian = {}
-    for nama, (rd, nk, pk, gm) in {"asli": asli, "rendah-18": (-18.0, NAIK, PUNCAK_MIN, GENANG_MAKS),
-                                   "rendah-17": (-17.0, NAIK, PUNCAK_MIN, GENANG_MAKS),
-                                   "naik4": (RENDAH, 4.0, PUNCAK_MIN, GENANG_MAKS),
-                                   "puncak-19.5": (RENDAH, NAIK, -19.5, GENANG_MAKS),
-                                   "genang90": (RENDAH, NAIK, PUNCAK_MIN, 90),
-                                   "longgar": (-17.5, 4.0, -19.0, 90)}.items():
-        RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS = rd, nk, pk, gm
-        tn, _ = deteksi(v, hari)
-        th = (np.datetime64(EPOCH.isoformat()) + np.where(tn >= 0, tn, 0).astype("timedelta64[D]")).astype("datetime64[Y]").astype(int) + 1970
-        varian[nama] = {"piksel_bertanam": int((tn[:, 0] >= 0).sum()),
-                        "tanam_2025": int(((tn >= 0) & (th == 2025)).sum()),
-                        "piksel_tanam_2025": int(((tn >= 0) & (th == 2025)).any(1).sum())}
+    RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS = -17.5, 4.0, -19.0, 90
+    tl, _ = deteksi(v, hari)
     RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS = asli
-    out["varian"] = varian
-    out["ha_per_piksel"] = round(ha_piksel((bb[1] + bb[3]) / 2), 4)
+    f20, f22, panjang = fitur_piksel(v, hari)
+    jr = jrc.ravel()[sel].astype(float) if jrc is not None else np.full(len(sel), np.nan)
+    jr[jr == 255] = np.nan
+    zk = zona.ravel()[sel]
+    nev = (tn >= 0).sum(1); nevl = (tl >= 0).sum(1)
+    out = {"blok": bid, "orbit": str(k), "n_tanggal": len(tgl), "jrc_ada": jrc is not None, "per_kec": {}}
+    q = lambda x: [round(float(y), 3) for y in np.nanpercentile(x, [10, 25, 50, 75, 90])] if np.isfinite(x).any() else []
+    for z in pilih:
+        nm = fitur[z - 1]["properties"]["kecamatan"]
+        for g, m in (("terdeteksi", (zk == z) & (nev > 0)), ("longgar_saja", (zk == z) & (nev == 0) & (nevl > 0))):
+            if not m.any():
+                continue
+            out["per_kec"][f"{nm}|{g}"] = {"n": int(m.sum()), "f20": q(f20[m]), "f22": q(f22[m]),
+                                          "basah_terpanjang_hari": q(panjang[m]), "jrc": q(jr[m]),
+                                          "n_tanam": q(nev[m] if g == "terdeteksi" else nevl[m])}
     os.makedirs(f"{KELUAR}/uji", exist_ok=True)
-    json.dump(out, open(f"{KELUAR}/uji/diag_{bid}.json", "w"), indent=1)
+    json.dump(out, open(f"{KELUAR}/uji/diag2_{bid}.json", "w"), indent=1)
     print(json.dumps(out, indent=1), flush=True)
     rng = np.random.default_rng(0)
-    tn, _ = deteksi(v, hari)
-    grup = {"amp6_tdk_terdeteksi": np.flatnonzero((amp >= 6) & (tn[:, 0] < 0)),
-            "amp6_terdeteksi": np.flatnonzero((amp >= 6) & (tn[:, 0] >= 0)),
-            "acak": np.arange(len(sel))}
     yy, xx = np.divmod(sel, NB)
-    with open(f"{KELUAR}/uji/diag_{bid}_deret.csv", "w", newline="") as fh:
-        w = csv.writer(fh); w.writerow(["grup", "lon", "lat", "kode_kec", "tanam"] + tgl)
-        for g, idx in grup.items():
-            for j in rng.choice(idx, min(150, len(idx)), replace=False) if len(idx) else []:
-                w.writerow([g, round(bb[0] + (xx[j] + 0.5) * RES, 5), round(bb[3] - (yy[j] + 0.5) * RES, 5),
-                            fitur[zona.ravel()[sel[j]] - 1]["properties"]["kode_kec"],
-                            ";".join(str(x) for x in tn[j] if x >= 0)] + [round(float(x), 1) if np.isfinite(x) else "" for x in v[:, j]])
+    with open(f"{KELUAR}/uji/diag2_{bid}_deret.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["grup", "kecamatan", "lon", "lat", "jrc", "f22", "panjang", "tanam"] + tgl)
+        for z in pilih:
+            nm = fitur[z - 1]["properties"]["kecamatan"]
+            for g, m in (("terdeteksi", (zk == z) & (nev > 0)), ("longgar_saja", (zk == z) & (nev == 0) & (nevl > 0))):
+                idx = np.flatnonzero(m)
+                for j in (rng.choice(idx, min(40, len(idx)), replace=False) if len(idx) else []):
+                    w.writerow([g, nm, round(bb[0] + (xx[j] + 0.5) * RES, 5), round(bb[3] - (yy[j] + 0.5) * RES, 5),
+                                "" if np.isnan(jr[j]) else int(jr[j]), round(float(f22[j]), 3), int(panjang[j]),
+                                ";".join(str(x) for x in (tn[j] if g == "terdeteksi" else tl[j]) if x >= 0)] +
+                               [round(float(x), 1) if np.isfinite(x) else "" for x in v[:, j]])
 
 
 def main():
