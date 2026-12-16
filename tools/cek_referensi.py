@@ -1,6 +1,6 @@
 """
 Verifikasi referensi paper BESTARI ke Crossref (metadata resmi penerbit) dan OpenAlex (status indeks jurnal).
-Keluaran: arsip/kaltim_padi/rujukan/referensi_cek.json
+Keluaran: arsip/kaltim_padi/rujukan/referensi_cek2.json
 """
 import json, os, time, urllib.parse
 
@@ -8,25 +8,19 @@ import requests
 
 UA = {"User-Agent": "arsip-realtime-indonesia/1.0 (mailto:322537287+mrafiraamadhan@users.noreply.github.com)"}
 DOI = [
-    "10.1016/j.rse.2011.05.028", "10.3390/rs61110773", "10.1080/2150704X.2016.1225172", "10.3390/rs11070887",
-    "10.3390/rs9020119", "10.1016/j.jag.2018.07.022", "10.1016/j.isprsjprs.2016.05.010", "10.3390/rs11141666",
-    "10.1109/LGRS.2018.2865816", "10.1109/TGRS.2017.2765248", "10.1080/01431161.2017.1420938", "10.3390/rs9050440",
-    "10.3390/rs14164101", "10.5194/hess-21-2579-2017", "10.1016/j.erss.2020.101476", "10.1007/s11273-011-9244-4",
-    "10.1016/j.jssas.2012.05.002", "10.3390/ijgi9110663", "10.1080/23276665.2014.911489", "10.3390/rs10081200",
+    "10.1371/journal.pone.0296262", "10.11137/1982-3908_2024_47_55638", "10.1051/bioconf/202411902006",
+    "10.1038/nature20584", "10.1080/22797254.2025.2484711", "10.3390/agriculture14030345",
+    "10.21082/akp.v17n2.2019.123-137", "10.29244/ijsa.v6i1p41-49", "10.29244/jkebijakan.v11i1.53470",
+    "10.21082/ip.v29n2.2020.p95-110", "10.25181/jppt.v19i2.1569", "10.21009/jsa.06105", "10.14710/elipsoida.2021.10729",
+    "10.5304/jafscd.2026.152.007",
 ]
 JUDUL = [
-    "Mapping Paddy Rice in Rice-Wetland Coexistence Zone by Integrating Sentinel-1 and Sentinel-2 Data",
-    "Unsupervised mapping of rice paddy fields and their inundation patterns using Sentinel-1 SAR images and GIS",
-    "Penggunaan Systematic Point Sample Sebagai Area Master Frame dalam Mengestimasi Luas Panen Padi",
-    "Evaluasi Pelaksanaan Cetak Sawah di Provinsi Kalimantan Barat",
-    "Kebijakan Menuju Kemandirian Beras di Kabupaten Banyumas Jawa Tengah",
-    "area sampling frame paddy harvest area BPS simulation accuracy",
-    "ketahanan pangan beras Kalimantan Timur",
-    "pemetaan lahan sawah Sentinel-1 Indonesia",
-    "fase pertumbuhan padi Sentinel-1 backscatter VH",
-    "alih fungsi lahan sawah Kalimantan Timur",
-    "lubang bekas tambang batubara Kalimantan Timur",
-    "swasembada beras cetak sawah evaluasi",
+    "Strategi Pemenuhan Kebutuhan Pangan di Ibu Kota Nusantara (IKN) Kalimantan Timur",
+    "system dynamics rice production consumption East Kalimantan capital relocation",
+    "Sentinel-1 paddy rice Indonesia remote sensing earth sciences",
+    "rawa lebak padi Kalimantan produktivitas banjir",
+    "lahan sawah dilindungi alih fungsi kebijakan pengendalian",
+    "luas baku sawah Indonesia citra satelit",
 ]
 
 
@@ -77,7 +71,7 @@ def main():
             out["cari"].append({"kueri": q, "galat": str(e)[:200]})
         time.sleep(0.5)
     os.makedirs("arsip/kaltim_padi/rujukan", exist_ok=True)
-    json.dump(out, open("arsip/kaltim_padi/rujukan/referensi_cek.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(out, open("arsip/kaltim_padi/rujukan/referensi_cek2.json", "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
