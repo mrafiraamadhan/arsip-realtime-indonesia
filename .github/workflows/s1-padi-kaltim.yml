@@ -76,6 +76,10 @@ jobs:
           pattern: blok-*
           path: hasil/
           merge-multiple: true
-      - run: ls -la hasil/ && python src/s1_padi_kaltim.py gabung
+      - run: |
+          ls -la hasil/
+          mkdir -p arsip/kaltim_padi/blok
+          cp hasil/ringkas_*.npz arsip/kaltim_padi/blok/ 2>/dev/null || true
+          python src/s1_padi_kaltim.py gabung
       - name: Simpan
         run: bash tools/simpan.sh "s1-padi-kaltim"

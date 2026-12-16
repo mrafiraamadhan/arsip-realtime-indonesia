@@ -351,7 +351,7 @@ def deteksi(v, hari, banjir=None):
     with np.errstate(all="ignore"):
         mn_akhir = np.nanmin(v[tlast], 0)
     basah_baru = bisa & np.isfinite(mn_akhir) & (mn_akhir <= RENDAH) & (hari[-1] - akhir > PISAH)
-    return tanam, {"frak_air": frak_air, "nval": nval, "basah_baru": basah_baru}
+    return tanam, {"frak_air": frak_air, "nval": nval, "basah_baru": basah_baru, "medp": medp}
 
 
 def tanggal_banjir(v, tgl):
@@ -426,16 +426,16 @@ def proses_blok(bid):
         banjir, daftar_banjir = tanggal_banjir(v, tgl)
         print(f"  tanggal banjir terdeteksi: {daftar_banjir}", flush=True)
         tanam = np.full((len(sel), KMAKS), -1, "int16"); air = np.zeros(len(sel), "float32")
-        nval = np.zeros(len(sel), "int16"); basah = np.zeros(len(sel), bool)
+        nval = np.zeros(len(sel), "int16"); basah = np.zeros(len(sel), bool); medp = np.full(len(sel), np.nan, "float32")
         for a in range(0, len(sel), 200_000):
             b = min(len(sel), a + 200_000)
             tn, info = deteksi(v[:, a:b], hari, banjir)
             tanam[a:b] = tn; air[a:b] = np.nan_to_num(info["frak_air"], nan=1)
-            nval[a:b] = info["nval"]; basah[a:b] = info["basah_baru"]
+            nval[a:b] = info["nval"]; basah[a:b] = info["basah_baru"]; medp[a:b] = info["medp"]
         del v
         lebih = nval > terbaik["nval"]
         terbaik["nval"] = np.where(lebih, nval, terbaik["nval"])
-        for nama, arr in (("tanam", tanam), ("frak_air", air), ("basah_baru", basah)):
+        for nama, arr in (("tanam", tanam), ("frak_air", air), ("basah_baru", basah), ("medp", medp)):
             hasil[nama] = arr if nama not in hasil else np.where(lebih[:, None] if arr.ndim == 2 else lebih, arr, hasil[nama])
         hasil["orbit"] = np.where(lebih, len(dipakai) + 1, hasil.get("orbit", np.zeros(len(sel), "int8"))).astype("int8")
         dipakai.append({"orbit": f"{k[0]}-{k[1]}", "tanggal_awal": tgl[0], "tanggal_akhir": tgl[-1],
@@ -444,6 +444,23 @@ def proses_blok(bid):
     if not dipakai:
         print("  tidak ada orbit yang memadai", flush=True)
         return
+    wc = baca_worldcover(bb, grid)
+    wcs = wc.ravel()[sel] if wc is not None else np.zeros(len(sel), "uint8")
+    # versi ringkas untuk repo: hanya piksel bertanam/tergenang + luas dipantau per kecamatan
+    yy, xx = np.divmod(sel, NB)
+    lat = bb[3] - (yy + 0.5) * RES
+    ha = (RES * 111320 * np.cos(np.radians(lat))) * (RES * 110574) / 1e4
+    nz = len(fitur) + 1
+    zsel = zona.ravel()[sel]
+    pantau = np.bincount(zsel, weights=ha * (terbaik["nval"] >= 40), minlength=nz)
+    pantau_wc40 = np.bincount(zsel, weights=ha * ((terbaik["nval"] >= 40) & (wcs == 40)), minlength=nz)
+    ev = (hasil["tanam"][:, 0] >= 0) | hasil["basah_baru"]
+    np.savez_compressed(f"{HASIL}/ringkas_{bid}.npz", bid=bid, bb=np.array(bb), sel=sel[ev].astype("int32"),
+                        zona=zsel[ev].astype("int16"), tanam=hasil["tanam"][ev], basah_baru=hasil["basah_baru"][ev],
+                        medp=hasil["medp"][ev].astype("float16"), wc=wcs[ev].astype("uint8"),
+                        orbit=hasil["orbit"][ev], pantau=pantau, pantau_wc40=pantau_wc40,
+                        meta=json.dumps({"orbit": dipakai, "epoch": MULAI, "worldcover": wc is not None,
+                                         "dibuat": datetime.now(timezone.utc).isoformat()}))
     np.savez_compressed(f"{HASIL}/blok_{bid}.npz", bid=bid, bb=np.array(bb), sel=sel.astype("int32"),
                         zona=zona.ravel()[sel], tanam=hasil["tanam"], nval=terbaik["nval"],
                         frak_air=hasil["frak_air"].astype("float16"), basah_baru=hasil["basah_baru"],
@@ -453,7 +470,21 @@ def proses_blok(bid):
 
 
 # ---------------------------------------------------------------- gabung
-def gabung():
+SEDANG_MED = -15.5   # di luar lahan pertanian WorldCover: median VH harus <= ini dan >= 2 siklus tanam
+
+
+def saring(tanam, wc, medp):
+    """Tingkat kepercayaan per piksel: 2 = tinggi (lahan pertanian WorldCover 2021, >= 1 siklus),
+    1 = sedang (di luar lahan pertanian, >= 2 siklus, median VH khas sawah; menangkap sawah baru),
+    0 = ditolak (rumput/rawa/hutan dengan 1 siklus = umumnya banjir sesaat di dataran banjir/gambut)."""
+    nev = (tanam >= 0).sum(1)
+    medp = medp.astype("float32")
+    tinggi = (nev >= 1) & (wc == 40)
+    sedang = (nev >= 2) & (wc != 40) & (medp <= SEDANG_MED) & ~np.isin(wc, [50, 80])
+    return np.where(tinggi, 2, np.where(sedang, 1, 0)).astype("int8")
+
+
+def gabung(sumber=None):
     fitur = muat_batas()
     nz = len(fitur) + 1
     props = [f["properties"] for f in fitur]
@@ -463,37 +494,46 @@ def gabung():
     peta_awal = np.zeros((H, W), "uint8")        # tahun pertama terdeteksi tanam (Jan-Okt): 1=2024 2=2025 3=2026
     peta_ip = np.zeros((3, H, W), "uint8")       # jumlah tanam per tahun kalender 2024, 2025, 2026
     peta_akhir = np.zeros((H, W), "uint8")       # 1 = tergenang baru, calon tanam belum terkonfirmasi
-    peta_orbit = np.zeros((H, W), "uint8")
+    peta_yakin = np.zeros((H, W), "uint8")       # 1 = ditolak, 2 = sedang, 3 = tinggi
     BL0 = (2023, 9)
     NBL = 48                                     # Sep 2023 .. Agu 2027
-    m_tanam = np.zeros((nz, NBL)); m_panen = np.zeros((nz, NBL))
+    m_tanam = np.zeros((nz, NBL)); m_panen = np.zeros((nz, NBL)); m_tanam_mentah = np.zeros((nz, NBL))
     kat = ["aktif_2024", "aktif_2025", "aktif_2026", "baru_2026_vs_2024", "berhenti_2026_vs_2024",
            "aktif_tiga_tahun", "tergenang_baru_terakhir", "ip_2024_ha_tanam", "ip_2025_ha_tanam", "ip_2026_ha_tanam",
-           "luas_dipantau"]
+           "ha_yakin_tinggi", "ha_yakin_sedang", "ha_ditolak", "luas_dipantau", "luas_pertanian_worldcover"]
     agg = {k: np.zeros(nz) for k in kat}
     meta_blok = {}
     e = np.datetime64(EPOCH.isoformat())
-    for f in sorted(glob.glob(f"{HASIL}/**/blok_*.npz", recursive=True)):
+    off0 = (BL0[0] - 1970) * 12 + BL0[1] - 1
+    berkas = sorted(glob.glob(sumber or f"{KELUAR}/blok/ringkas_*.npz"))
+    for f in berkas:
         d = np.load(f, allow_pickle=False)
         bid = str(d["bid"]); r, c = map(int, bid.split("_"))
         meta_blok[bid] = json.loads(str(d["meta"]))
         sel = d["sel"].astype("int64"); zona = d["zona"].astype("int64"); tanam = d["tanam"].astype("int64")
-        basah = d["basah_baru"].astype(bool)
+        basah = d["basah_baru"].astype(bool); wc = d["wc"]; medp = d["medp"]
+        agg["luas_dipantau"] += d["pantau"]; agg["luas_pertanian_worldcover"] += d["pantau_wc40"]
         yy, xx = np.divmod(sel, NB)
         Y = r * NB + yy; X = c * NB + xx
         lat = Y1 - (Y + 0.5) * RES
         ha = (RES * 111320 * np.cos(np.radians(lat))) * (RES * 110574) / 1e4
-        ada = tanam >= 0
-        tg = np.where(ada, tanam, 0)
+        yakin = saring(tanam, wc, medp)
+        peta_yakin[Y, X] = np.where((tanam[:, 0] >= 0), yakin + 1, 0).astype("uint8")
+        for t, kk in ((2, "ha_yakin_tinggi"), (1, "ha_yakin_sedang")):
+            agg[kk] += np.bincount(zona, weights=ha * (yakin == t), minlength=nz)
+        agg["ha_ditolak"] += np.bincount(zona, weights=ha * ((yakin == 0) & (tanam[:, 0] >= 0)), minlength=nz)
+        ada_mentah = tanam >= 0
+        ada = ada_mentah & (yakin[:, None] > 0)
+        tg = np.where(ada_mentah, tanam, 0)
         dt_t = e + tg.astype("timedelta64[D]")
         dt_p = e + (tg + UMUR_PANEN).astype("timedelta64[D]")
-        mi_t = dt_t.astype("datetime64[M]").astype(int) - ((BL0[0] - 1970) * 12 + BL0[1] - 1)
-        mi_p = dt_p.astype("datetime64[M]").astype(int) - ((BL0[0] - 1970) * 12 + BL0[1] - 1)
+        mi_t = dt_t.astype("datetime64[M]").astype(int) - off0
+        mi_p = dt_p.astype("datetime64[M]").astype(int) - off0
         th = dt_t.astype("datetime64[Y]").astype(int) + 1970
         bl = dt_t.astype("datetime64[M]").astype(int) % 12 + 1
         zz = np.repeat(zona[:, None], tanam.shape[1], 1); hh = np.repeat(ha[:, None], tanam.shape[1], 1)
-        for mi, M in ((mi_t, m_tanam), (mi_p, m_panen)):
-            ok = ada & (mi >= 0) & (mi < NBL)
+        for mi, M, msk in ((mi_t, m_tanam, ada), (mi_p, m_panen, ada), (mi_t, m_tanam_mentah, ada_mentah)):
+            ok = msk & (mi >= 0) & (mi < NBL)
             np.add.at(M, (zz[ok], mi[ok]), hh[ok])
         aktif = {}
         for t in (2024, 2025, 2026):
@@ -503,60 +543,57 @@ def gabung():
             agg[f"aktif_{t}"] += np.bincount(zona, weights=ha * aktif[t], minlength=nz)
             agg[f"ip_{t}_ha_tanam"] += np.bincount(zona, weights=ha * nt, minlength=nz)
         peta_awal[Y, X] = np.where(aktif[2024], 1, np.where(aktif[2025], 2, np.where(aktif[2026], 3, 0))).astype("uint8")
-        peta_akhir[Y, X] = basah.astype("uint8")
-        peta_orbit[Y, X] = d["orbit"].astype("uint8")
+        bs = basah & ((wc == 40) | (yakin > 0))
+        peta_akhir[Y, X] = bs.astype("uint8")
         agg["baru_2026_vs_2024"] += np.bincount(zona, weights=ha * (aktif[2026] & ~aktif[2024]), minlength=nz)
         agg["berhenti_2026_vs_2024"] += np.bincount(zona, weights=ha * (aktif[2024] & ~aktif[2026]), minlength=nz)
         agg["aktif_tiga_tahun"] += np.bincount(zona, weights=ha * (aktif[2024] & aktif[2025] & aktif[2026]), minlength=nz)
-        agg["tergenang_baru_terakhir"] += np.bincount(zona, weights=ha * basah, minlength=nz)
-        agg["luas_dipantau"] += np.bincount(zona, weights=ha * (d["nval"] >= 40), minlength=nz)
+        agg["tergenang_baru_terakhir"] += np.bincount(zona, weights=ha * bs, minlength=nz)
     nama_bl = []
     for i in range(NBL):
         y, m = divmod(BL0[1] - 1 + i, 12)
         nama_bl.append(f"{BL0[0] + y}-{m + 1:02d}")
     with open(f"{KELUAR}/kecamatan_bulanan.csv", "w", newline="") as fh:
-        w = csv.writer(fh); w.writerow(["kode_kec", "kabupaten", "kecamatan", "bulan", "ha_tanam", "ha_panen_perkiraan"])
+        w = csv.writer(fh); w.writerow(["kode_kec", "kabupaten", "kecamatan", "bulan", "ha_tanam", "ha_panen_perkiraan",
+                                        "ha_tanam_tanpa_saring"])
         for z in range(1, nz):
             p = props[z - 1]
             for i in range(NBL):
-                if m_tanam[z, i] or m_panen[z, i]:
+                if m_tanam[z, i] or m_panen[z, i] or m_tanam_mentah[z, i]:
                     w.writerow([p["kode_kec"], p["kabupaten"], p["kecamatan"], nama_bl[i],
-                                round(m_tanam[z, i], 1), round(m_panen[z, i], 1)])
+                                round(m_tanam[z, i], 1), round(m_panen[z, i], 1), round(m_tanam_mentah[z, i], 1)])
     with open(f"{KELUAR}/kecamatan_ringkasan.csv", "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["kode_kec", "kabupaten", "kecamatan"] + kat)
         for z in range(1, nz):
             p = props[z - 1]
             w.writerow([p["kode_kec"], p["kabupaten"], p["kecamatan"]] + [round(agg[k][z], 1) for k in kat])
     with open(f"{KELUAR}/kabupaten_tahunan.csv", "w", newline="") as fh:
-        w = csv.writer(fh); w.writerow(["kabupaten", "tahun", "ha_tanam", "ha_panen_perkiraan"])
+        w = csv.writer(fh); w.writerow(["kabupaten", "tahun", "ha_tanam", "ha_panen_perkiraan", "ha_tanam_tanpa_saring"])
         for kab in sorted({p["kabupaten"] for p in props}):
             zs = [i + 1 for i, p in enumerate(props) if p["kabupaten"] == kab]
             for t in (2024, 2025, 2026):
                 idx = [i for i, n in enumerate(nama_bl) if n.startswith(str(t))]
-                w.writerow([kab, t, round(m_tanam[np.ix_(zs, idx)].sum(), 1), round(m_panen[np.ix_(zs, idx)].sum(), 1)])
+                w.writerow([kab, t, round(m_tanam[np.ix_(zs, idx)].sum(), 1), round(m_panen[np.ix_(zs, idx)].sum(), 1),
+                            round(m_tanam_mentah[np.ix_(zs, idx)].sum(), 1)])
     for nama, arr, tag in (("peta_tahun_pertama_tanam.tif", peta_awal[None], "1=2024,2=2025,3=2026 (tanam Jan-Okt)"),
                            ("peta_jumlah_tanam_per_tahun.tif", peta_ip, "band1=2024,band2=2025,band3=2026"),
                            ("peta_tergenang_baru.tif", peta_akhir[None], "1=tergenang 24 hari terakhir, belum terkonfirmasi"),
-                           ("peta_orbit.tif", peta_orbit[None], "urutan orbit yang dipakai per blok (lihat meta_run.json)")):
+                           ("peta_kepercayaan.tif", peta_yakin[None], "1=ditolak,2=sedang,3=tinggi (piksel pernah terdeteksi)")):
         with rasterio.open(f"{KELUAR}/{nama}", "w", driver="GTiff", width=W, height=H, count=arr.shape[0], dtype="uint8",
                            crs="EPSG:4326", transform=grid, compress="deflate", nodata=0, tiled=True) as dst:
             dst.write(arr)
-            dst.update_tags(keterangan=tag, sumber="Copernicus Sentinel-1 GRD (ESA) via Microsoft Planetary Computer")
+            dst.update_tags(keterangan=tag, sumber="Copernicus Sentinel-1 GRD (ESA) via Microsoft Planetary Computer; ESA WorldCover 2021")
+    if os.path.exists(f"{KELUAR}/peta_orbit.tif"):
+        os.remove(f"{KELUAR}/peta_orbit.tif")
     json.dump({"blok": meta_blok, "aturan": {"RENDAH": RENDAH, "NAIK": NAIK, "PUNCAK_MIN": PUNCAK_MIN,
                                              "JEDA_PUNCAK": JEDA_PUNCAK, "GENANG_MAKS": GENANG_MAKS, "PISAH": PISAH,
                                              "AIR_FRAKSI": AIR_FRAKSI, "UMUR_PANEN": UMUR_PANEN, "RES": RES,
                                              "VEG_MED": VEG_MED, "PULIH_MAKS": PULIH_MAKS, "SAWAH_MED": SAWAH_MED,
-                                             "BANJIR_DROP": BANJIR_DROP, "BANJIR_FRAK": BANJIR_FRAK},
+                                             "BANJIR_DROP": BANJIR_DROP, "BANJIR_FRAK": BANJIR_FRAK, "SEDANG_MED": SEDANG_MED},
                "dibuat": datetime.now(timezone.utc).isoformat()},
               open(f"{KELUAR}/meta_run.json", "w"), indent=1)
     print("gabung selesai:", len(meta_blok), "blok", flush=True)
     print(open(f"{KELUAR}/kabupaten_tahunan.csv").read(), flush=True)
-    for k in ("aktif_2024", "aktif_2025", "aktif_2026", "baru_2026_vs_2024", "berhenti_2026_vs_2024"):
-        per = defaultdict(float)
-        for z in range(1, nz):
-            per[props[z - 1]["kabupaten"]] += agg[k][z]
-        print(f"  {k}: " + ", ".join(f"{a} {b:,.0f} ha" for a, b in sorted(per.items())), flush=True)
-
 
 
 # ---------------------------------------------------------------- diagnosa
