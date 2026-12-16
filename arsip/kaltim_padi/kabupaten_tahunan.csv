@@ -1,10 +1,10 @@
-kabupaten,tahun,ha_tanam,ha_panen_perkiraan
-Kutai Kartanegara,2024,17019.4,23946.4
-Kutai Kartanegara,2025,29531.5,25416.0
-Kutai Kartanegara,2026,17856.7,24472.4
-Paser,2024,0.2,0.2
-Paser,2025,0.2,0.2
-Paser,2026,0.4,0.4
-Penajam Paser Utara,2024,0.2,0.0
-Penajam Paser Utara,2025,0.0,0.2
-Penajam Paser Utara,2026,0.2,0.2
+kabupaten,tahun,ha_tanam,ha_panen_perkiraan,ha_tanam_tanpa_saring
+Kutai Kartanegara,2024,12767.9,17469.9,20049.7
+Kutai Kartanegara,2025,21386.9,19131.5,32539.0
+Kutai Kartanegara,2026,13310.5,18275.2,21102.3
+Paser,2024,2479.0,2115.1,4037.3
+Paser,2025,3526.8,3705.1,6177.5
+Paser,2026,2005.3,3042.4,3715.6
+Penajam Paser Utara,2024,4272.3,2669.3,4787.2
+Penajam Paser Utara,2025,5638.1,5387.8,6162.2
+Penajam Paser Utara,2026,2459.4,4731.4,2839.3

@@ -5,89 +5,95 @@
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 89,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 90,
      "tutup": 1.0,
      "banjir": []
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T01:59:22.248735+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:09:34.064552+00:00"
   },
   "1_2": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 89,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 90,
      "tutup": 1.0,
      "banjir": [
       [
        "2024-07-27",
-       0.014
+       0.0138
       ]
      ]
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T01:59:21.887297+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:09:09.620033+00:00"
   },
   "2_0": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 88,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 89,
      "tutup": 1.0,
      "banjir": []
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T01:58:26.670401+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:06:51.022200+00:00"
   },
   "2_1": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 88,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 89,
      "tutup": 1.0,
      "banjir": []
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T01:58:54.267208+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:07:33.066698+00:00"
   },
   "2_2": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 88,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 89,
      "tutup": 1.0,
      "banjir": []
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T01:58:40.396273+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:06:55.758623+00:00"
   },
   "2_3": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 88,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 89,
      "tutup": 1.0,
      "banjir": []
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T01:58:20.152029+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:06:44.744246+00:00"
   },
   "2_4": {
    "orbit": [
@@ -101,65 +107,68 @@
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:00:21.446615+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:08:08.251621+00:00"
   },
   "3_1": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 88,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 89,
      "tutup": 1.0,
      "banjir": []
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:01:04.969118+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:08:28.175695+00:00"
   },
   "3_2": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 88,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 89,
      "tutup": 1.0,
      "banjir": [
       [
        "2026-10-16",
-       0.0136
+       0.0134
       ],
       [
        "2026-11-09",
-       0.0215
+       0.0237
       ]
      ]
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:01:11.761552+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:09:27.928049+00:00"
   },
   "3_3": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 88,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 89,
      "tutup": 1.0,
      "banjir": [
       [
        "2025-04-17",
-       0.0105
+       0.0106
       ],
       [
        "2025-06-04",
-       0.0209
+       0.0211
       ],
       [
        "2026-01-18",
-       0.0136
+       0.0137
       ],
       [
        "2026-05-30",
@@ -167,13 +176,14 @@
       ],
       [
        "2026-10-04",
-       0.0157
+       0.0158
       ]
      ]
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:00:17.674695+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:09:13.711505+00:00"
   },
   "3_4": {
    "orbit": [
@@ -212,113 +222,112 @@
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:02:50.821388+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:10:16.958596+00:00"
   },
   "4_2": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 91,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
      "tutup": 1.0,
      "banjir": [
       [
        "2024-05-28",
-       0.0116
+       0.0115
       ],
       [
        "2025-02-04",
-       0.011
+       0.0111
       ],
       [
        "2025-04-17",
-       0.014
+       0.0141
       ],
       [
        "2025-04-29",
        0.0122
       ],
       [
-       "2025-05-23",
-       0.0102
-      ],
-      [
        "2025-06-04",
        0.0116
       ],
       [
        "2026-01-18",
-       0.0151
+       0.0152
       ],
       [
        "2026-05-30",
-       0.0128
+       0.0129
       ],
       [
        "2026-11-09",
-       0.0117
+       0.0153
       ]
      ]
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:02:02.314462+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:11:13.978033+00:00"
   },
   "4_3": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 91,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
      "tutup": 1.0,
      "banjir": [
       [
        "2023-12-24",
-       0.0109
+       0.0112
       ],
       [
        "2025-02-04",
-       0.0138
+       0.0139
       ],
       [
        "2025-04-17",
-       0.0127
+       0.0128
       ],
       [
        "2025-04-29",
-       0.0131
+       0.0127
       ],
       [
        "2025-05-23",
-       0.0138
+       0.0139
       ],
       [
        "2025-06-04",
-       0.02
+       0.0205
       ],
       [
        "2025-12-25",
-       0.0107
+       0.0109
       ],
       [
        "2026-01-06",
-       0.016
+       0.0167
       ],
       [
        "2026-01-18",
-       0.0284
+       0.029
       ],
       [
        "2026-05-30",
-       0.0228
+       0.0235
       ]
      ]
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:03:18.249691+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:12:52.858445+00:00"
   },
   "4_4": {
    "orbit": [
@@ -337,7 +346,8 @@
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:02:38.139992+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:11:15.325282+00:00"
   },
   "4_5": {
    "orbit": [
@@ -351,30 +361,320 @@
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:02:37.054663+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:11:00.076111+00:00"
   },
   "5_2": {
    "orbit": [
     {
      "orbit": "descending-105",
      "tanggal_awal": "2023-09-07",
-     "tanggal_akhir": "2026-12-03",
-     "n_tanggal": 91,
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
      "tutup": 1.0,
      "banjir": [
       [
        "2024-04-22",
-       0.0106
+       0.0105
       ],
       [
        "2026-11-09",
-       0.0146
+       0.0147
       ]
      ]
     }
    ],
    "epoch": "2023-09-01",
-   "dibuat": "2026-12-16T02:03:26.482969+00:00"
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:10:59.682319+00:00"
+  },
+  "5_3": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
+     "tutup": 0.932,
+     "banjir": [
+      [
+       "2023-10-01",
+       0.0114
+      ],
+      [
+       "2026-10-16",
+       0.0122
+      ]
+     ]
+    },
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 85,
+     "tutup": 0.641,
+     "banjir": [
+      [
+       "2026-10-11",
+       0.0109
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:15:45.176880+00:00"
+  },
+  "5_4": {
+   "orbit": [
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 85,
+     "tutup": 1.0,
+     "banjir": [
+      [
+       "2026-10-11",
+       0.01
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:13:02.435427+00:00"
+  },
+  "5_5": {
+   "orbit": [
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 85,
+     "tutup": 1.0,
+     "banjir": []
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:13:06.665613+00:00"
+  },
+  "6_1": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
+     "tutup": 1.0,
+     "banjir": []
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:13:51.027348+00:00"
+  },
+  "6_2": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
+     "tutup": 1.0,
+     "banjir": [
+      [
+       "2026-10-16",
+       0.0144
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:14:29.845169+00:00"
+  },
+  "6_3": {
+   "orbit": [
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 86,
+     "tutup": 0.853,
+     "banjir": []
+    },
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
+     "tutup": 0.725,
+     "banjir": []
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:16:45.908142+00:00"
+  },
+  "6_4": {
+   "orbit": [
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 86,
+     "tutup": 1.0,
+     "banjir": []
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:16:15.890615+00:00"
+  },
+  "7_1": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
+     "tutup": 1.0,
+     "banjir": [
+      [
+       "2026-10-16",
+       0.0172
+      ],
+      [
+       "2026-11-09",
+       0.0108
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:16:30.657210+00:00"
+  },
+  "7_2": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
+     "tutup": 1.0,
+     "banjir": [
+      [
+       "2026-10-16",
+       0.0175
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:18:37.579008+00:00"
+  },
+  "7_3": {
+   "orbit": [
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 86,
+     "tutup": 0.996,
+     "banjir": []
+    },
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 92,
+     "tutup": 0.513,
+     "banjir": []
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:17:06.158426+00:00"
+  },
+  "8_1": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 90,
+     "tutup": 1.0,
+     "banjir": [
+      [
+       "2026-10-04",
+       0.0116
+      ],
+      [
+       "2026-10-16",
+       0.0261
+      ],
+      [
+       "2026-11-09",
+       0.0279
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:17:54.497868+00:00"
+  },
+  "8_2": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-15",
+     "n_tanggal": 90,
+     "tutup": 1.0,
+     "banjir": [
+      [
+       "2026-10-04",
+       0.0139
+      ],
+      [
+       "2026-10-16",
+       0.0272
+      ],
+      [
+       "2026-11-09",
+       0.0228
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:18:38.342497+00:00"
+  },
+  "8_3": {
+   "orbit": [
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 86,
+     "tutup": 1.0,
+     "banjir": [
+      [
+       "2026-10-11",
+       0.0136
+      ]
+     ]
+    }
+   ],
+   "epoch": "2023-09-01",
+   "worldcover": true,
+   "dibuat": "2026-12-16T02:18:02.739599+00:00"
   }
  },
  "aturan": {
@@ -394,7 +694,8 @@
   "PULIH_MAKS": 0.6,
   "SAWAH_MED": -16.0,
   "BANJIR_DROP": 5.0,
-  "BANJIR_FRAK": 0.01
+  "BANJIR_FRAK": 0.01,
+  "SEDANG_MED": -15.5
  },
- "dibuat": "2026-12-16T02:04:37.183304+00:00"
+ "dibuat": "2026-12-16T02:19:10.222614+00:00"
 }
