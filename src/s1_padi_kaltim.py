@@ -580,6 +580,29 @@ def baca_jrc(bb, grid):
         return None
 
 
+def baca_worldcover(bb, grid):
+    """Kelas ESA WorldCover 2021 (10 m) pada kisi blok, ambil kelas terbanyak (mode). None bila gagal."""
+    try:
+        import planetary_computer as pc
+        from pystac_client import Client
+        cat = Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
+        its = list(cat.search(collections=["esa-worldcover"], bbox=list(bb),
+                              query={"esa_worldcover:product_version": {"eq": "2.0.0"}}, max_items=10).items())
+        if not its:
+            its = list(cat.search(collections=["esa-worldcover"], bbox=list(bb), max_items=10).items())
+        out = np.zeros((NB, NB), "uint8")
+        for it in its:
+            with rasterio.open(pc.sign(it.assets["map"].href)) as src:
+                tmp = np.zeros((NB, NB), "uint8")
+                reproject(rasterio.band(src, 1), tmp, dst_transform=grid, dst_crs="EPSG:4326",
+                          resampling=Resampling.mode, dst_nodata=0)
+                out = np.where(tmp > 0, tmp, out)
+        return out
+    except Exception as e:
+        print("WorldCover gagal:", type(e).__name__, str(e)[:200], flush=True)
+        return None
+
+
 def fitur_piksel(v, hari):
     """Ciri pembeda per piksel: fraksi tanggal sangat basah, episode basah terpanjang (hari)."""
     s = median3(v)
@@ -608,6 +631,7 @@ def diagnosa(bid, kec):
                      transform=grid, fill=0, dtype="int16")
     sel = np.flatnonzero(np.isin(zona.ravel(), pilih))
     jrc = baca_jrc(bb, grid)
+    wc = baca_worldcover(bb, grid)
     items = cari_item(bb)
     tutup, ntgl, k, its = pilih_orbit(items, bb)[0]
     VH, tgl, plat = baca_stack(sorted(its, key=lambda i: i.datetime), bb, grid)
@@ -632,9 +656,21 @@ def diagnosa(bid, kec):
         for g, m in (("terdeteksi", (zk == z) & (nev > 0)), ("longgar_saja", (zk == z) & (nev == 0) & (nevl > 0))):
             if not m.any():
                 continue
-            out["per_kec"][f"{nm}|{g}"] = {"n": int(m.sum()), "f20": q(f20[m]), "f22": q(f22[m]),
+            kls = {}
+            if wc is not None:
+                w_ = wc.ravel()[sel][m]
+                for kv in (10, 20, 30, 40, 50, 60, 80, 90, 95):
+                    if (w_ == kv).any():
+                        kls[str(kv)] = round(float((w_ == kv).mean()), 3)
+            out["per_kec"][f"{nm}|{g}"] = {"n": int(m.sum()), "worldcover": kls, "f20": q(f20[m]), "f22": q(f22[m]),
                                           "basah_terpanjang_hari": q(panjang[m]), "jrc": q(jr[m]),
                                           "n_tanam": q(nev[m] if g == "terdeteksi" else nevl[m])}
+    if wc is not None:
+        for z in pilih:
+            nm = fitur[z - 1]["properties"]["kecamatan"]
+            w_ = wc.ravel()[sel][zk == z]
+            out["per_kec"][f"{nm}|semua_piksel"] = {"n": int(len(w_)), "worldcover": {str(kv): round(float((w_ == kv).mean()), 3)
+                                                     for kv in (10, 20, 30, 40, 50, 60, 80, 90, 95) if (w_ == kv).any()}}
     os.makedirs(f"{KELUAR}/uji", exist_ok=True)
     json.dump(out, open(f"{KELUAR}/uji/diag2_{bid}.json", "w"), indent=1)
     print(json.dumps(out, indent=1), flush=True)
