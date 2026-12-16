@@ -362,9 +362,24 @@ def tanggal_banjir(v, tgl):
     if len(stab) < 1000:
         return np.zeros(len(tgl), bool), []
     stab = stab[:: max(1, len(stab) // 200_000)]
-    with np.errstate(all="ignore"):
-        F = np.array([np.nanmean(np.where(np.isfinite(v[t, stab]), v[t, stab] <= med[stab] - BANJIR_DROP, np.nan))
-                      for t in range(len(tgl))])
+    # banjir = anjlok >= 5 dB LALU pulih ke <= 2 dB dari median dalam 3 tanggal berikutnya (~36 hari).
+    # Kebakaran/pembukaan lahan tidak pulih, jadi tidak terhitung sebagai banjir.
+    T = len(tgl)
+    vs = v[:, stab]; ms = med[stab]
+    F = np.zeros(T)
+    for t in range(T):
+        x = vs[t]
+        ok = np.isfinite(x)
+        if ok.sum() < 500:
+            continue
+        turun = ok & (x <= ms - BANJIR_DROP)
+        if t + 1 < T:
+            with np.errstate(all="ignore"):
+                nanti = np.nanmax(vs[t + 1:min(T, t + 4)], 0)
+            pulih = np.isfinite(nanti) & (nanti >= ms - 2.0)
+        else:
+            pulih = np.zeros_like(turun)
+        F[t] = (turun & pulih).sum() / ok.sum()
     F = np.nan_to_num(F)
     dasar = np.median(F)
     b = F >= max(BANJIR_FRAK, 4 * dasar)
