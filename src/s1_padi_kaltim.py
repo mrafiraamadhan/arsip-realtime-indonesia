@@ -53,11 +53,15 @@ RENDAH = -19.0       # VH titik tanam (tergenang/olah tanah) harus <= ini
 NAIK = 5.0           # kenaikan minimum dari titik tanam ke puncak
 PUNCAK_MIN = -18.5   # puncak vegetatif harus >= ini (bukan air/rumput tipis)
 JEDA_PUNCAK = (35, 110)  # puncak dicari 35-110 hari setelah titik tanam
-GENANG_MAKS = 65     # fase rendah tak terputus (s <= s_tanam + 3 dB) paling lama 65 hari
+GENANG_MAKS = 80     # fase rendah tak terputus (s <= titik tengah tanam-puncak) paling lama 80 hari
 PISAH = 70           # dua titik tanam minimal berjarak 70 hari
 AIR_FRAKSI = 0.45    # piksel yang >= 45% tanggal di bawah -20 dB dianggap genangan permanen
 UMUR_PANEN = 100     # perkiraan panen = titik tanam + 100 hari (sawah pindah tanam, varietas ~115 hari)
 KMAKS = 12           # maksimum titik tanam disimpan per piksel
+# Ambang dua-tingkat: di lahan pertanian WorldCover 2021 sawah sering bergenangan dangkal (Paser/PPU)
+RENDAH_PERTANIAN = -17.0   # ... atau >= 1,5 dB di bawah kuartil bawah piksel itu sendiri
+NAIK_PERTANIAN = 3.5
+PUNCAK_PERTANIAN = -19.0
 # Pembeda dari banjir sesaat di vegetasi tinggi (dataran banjir Mahakam, sepanjang Belayan):
 VEG_MED = -15.0      # piksel bermedian VH di atas ini = bervegetasi tinggi (hutan/semak/kebun)
 PULIH_MAKS = 0.60    # ... dan bila 8-28 hari setelah titik tanam sudah pulih > 60% menuju puncak -> bukan sawah
@@ -279,7 +283,7 @@ def median3(v):
     return np.where(np.isfinite(v), m, np.nan)
 
 
-def deteksi(v, hari, banjir=None):
+def deteksi(v, hari, banjir=None, rendah=None, naik=None, puncak_min=None, relatif=None):
     """v: T x N (dB), hari: T (hari sejak EPOCH). Kembalikan (tanam: N x KMAKS hari atau -1, info).
     Titik tanam dibaca dari nilai mentah (genangan singkat 1 tanggal tidak hilang),
     puncak vegetatif dari nilai yang dihaluskan median 3 titik (redam bintik)."""
@@ -294,11 +298,18 @@ def deteksi(v, hari, banjir=None):
     bisa = (frak_air < AIR_FRAKSI) & (nval >= 0.5 * T)
     with np.errstate(all="ignore"):
         medp = np.nanmedian(v, 0)
+        p25 = np.nanpercentile(v, 25, axis=0)
     if banjir is None:
         banjir = np.zeros(T, bool)
+    R_ = RENDAH if rendah is None else rendah
+    N_ = NAIK if naik is None else naik
+    P_ = PUNCAK_MIN if puncak_min is None else puncak_min
+    rel = np.zeros(N, bool) if relatif is None else relatif
     for i in range(1, T - 1):
         vi = v[i]
-        kand = bisa & np.isfinite(vi) & (vi <= RENDAH) & (hari[i] - akhir >= PISAH)
+        # titik tanam: di bawah ambang mutlak, atau (piksel "relatif") >= 1,5 dB di bawah kuartil bawah pikselnya
+        kand = bisa & np.isfinite(vi) & (hari[i] - akhir >= PISAH) & \
+            ((vi <= R_) | (rel & (vi <= p25 - 1.5) & (vi <= -16.5)))
         if not kand.any():
             continue
         jendela = np.flatnonzero(np.abs(hari - hari[i]) <= 18)
@@ -312,12 +323,12 @@ def deteksi(v, hari, banjir=None):
             continue
         with np.errstate(all="ignore"):
             pk = np.nanmax(s[jp], 0)
-        kand &= np.isfinite(pk) & (pk >= vi + NAIK) & (pk >= PUNCAK_MIN)
+        kand &= np.isfinite(pk) & (pk >= vi + N_) & (pk >= P_)
         if not kand.any():
             continue
         # panjang fase rendah yang tidak terputus di sekitar titik tanam (pakai nilai dihaluskan):
-        # mundur/maju selama s <= s_i + 3 dB. Rawa/dataran banjir tergenang berbulan-bulan -> ditolak.
-        ref = np.where(np.isfinite(s[i]), s[i], vi) + 3.0
+        # mundur/maju selama s <= titik tengah tanam-puncak. Rawa/dataran banjir tergenang berbulan-bulan -> ditolak.
+        ref = vi + 0.5 * (pk - vi)          # titik tengah antara titik tanam dan puncak
         lo = np.full(N, hari[i]); hi = np.full(N, hari[i])
         terus = np.ones(N, bool)
         for j in range(i - 1, max(-1, i - 16), -1):
@@ -404,6 +415,10 @@ def proses_blok(bid):
     for tutup, ntgl, k, its in skor[:4]:
         print(f"  orbit {k}: tutup {tutup:.0%}, {ntgl} tanggal, {len(its)} item", flush=True)
     sel = np.flatnonzero(dalam.ravel())
+    wc = baca_worldcover(bb, grid)
+    wcs = wc.ravel()[sel] if wc is not None else np.zeros(len(sel), "uint8")
+    c40 = wcs == 40                      # lahan pertanian WorldCover 2021 -> ambang dua-tingkat (lebih peka)
+    print(f"  piksel lahan pertanian WorldCover: {int(c40.sum())}", flush=True)
     terbaik = {"nval": np.zeros(len(sel), "int16")}
     hasil = {}
     dipakai = []
@@ -429,7 +444,10 @@ def proses_blok(bid):
         nval = np.zeros(len(sel), "int16"); basah = np.zeros(len(sel), bool); medp = np.full(len(sel), np.nan, "float32")
         for a in range(0, len(sel), 200_000):
             b = min(len(sel), a + 200_000)
-            tn, info = deteksi(v[:, a:b], hari, banjir)
+            cc = c40[a:b]
+            tn, info = deteksi(v[:, a:b], hari, banjir, rendah=np.where(cc, RENDAH_PERTANIAN, RENDAH),
+                               naik=np.where(cc, NAIK_PERTANIAN, NAIK), puncak_min=np.where(cc, PUNCAK_PERTANIAN, PUNCAK_MIN),
+                               relatif=cc)
             tanam[a:b] = tn; air[a:b] = np.nan_to_num(info["frak_air"], nan=1)
             nval[a:b] = info["nval"]; basah[a:b] = info["basah_baru"]; medp[a:b] = info["medp"]
         del v
@@ -444,8 +462,6 @@ def proses_blok(bid):
     if not dipakai:
         print("  tidak ada orbit yang memadai", flush=True)
         return
-    wc = baca_worldcover(bb, grid)
-    wcs = wc.ravel()[sel] if wc is not None else np.zeros(len(sel), "uint8")
     # versi ringkas untuk repo: hanya piksel bertanam/tergenang + luas dipantau per kecamatan
     yy, xx = np.divmod(sel, NB)
     lat = bb[3] - (yy + 0.5) * RES
@@ -589,7 +605,9 @@ def gabung(sumber=None):
                                              "JEDA_PUNCAK": JEDA_PUNCAK, "GENANG_MAKS": GENANG_MAKS, "PISAH": PISAH,
                                              "AIR_FRAKSI": AIR_FRAKSI, "UMUR_PANEN": UMUR_PANEN, "RES": RES,
                                              "VEG_MED": VEG_MED, "PULIH_MAKS": PULIH_MAKS, "SAWAH_MED": SAWAH_MED,
-                                             "BANJIR_DROP": BANJIR_DROP, "BANJIR_FRAK": BANJIR_FRAK, "SEDANG_MED": SEDANG_MED},
+                                             "BANJIR_DROP": BANJIR_DROP, "BANJIR_FRAK": BANJIR_FRAK, "SEDANG_MED": SEDANG_MED,
+                                             "RENDAH_PERTANIAN": RENDAH_PERTANIAN, "NAIK_PERTANIAN": NAIK_PERTANIAN,
+                                             "PUNCAK_PERTANIAN": PUNCAK_PERTANIAN},
                "dibuat": datetime.now(timezone.utc).isoformat()},
               open(f"{KELUAR}/meta_run.json", "w"), indent=1)
     print("gabung selesai:", len(meta_blok), "blok", flush=True)
@@ -677,16 +695,28 @@ def diagnosa(bid, kec):
     v = VH.reshape(len(tgl), -1)[:, sel].astype("float32")
     del VH
     tn, _ = deteksi(v, hari)
-    asli = (RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS)
-    RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS = -17.5, 4.0, -19.0, 90
-    tl, _ = deteksi(v, hari)
-    RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS = asli
+    wcs = wc.ravel()[sel] if wc is not None else np.zeros(len(sel), "uint8")
+    c40 = wcs == 40
+    tl, _ = deteksi(v, hari, rendah=np.where(c40, -17.0, RENDAH), naik=np.where(c40, 3.5, NAIK),
+                    puncak_min=np.where(c40, -19.0, PUNCAK_MIN), relatif=c40)
+    th_ = lambda t: (np.datetime64(EPOCH.isoformat()) + np.where(t >= 0, t, 0).astype("timedelta64[D]")).astype("datetime64[Y]").astype(int) + 1970
+    zk0 = zona.ravel()[sel]
+    acak = {}
+    for z in pilih:
+        nm = fitur[z - 1]["properties"]["kecamatan"]
+        m = c40 & (zk0 == z)
+        if m.any():
+            acak[nm] = {"n_piksel_pertanian": int(m.sum()),
+                        "asli_frak_ada_tanam": round(float((tn[m, 0] >= 0).mean()), 3),
+                        "duatingkat_frak_ada_tanam": round(float((tl[m, 0] >= 0).mean()), 3),
+                        "asli_tanam_2025_per_piksel": round(float(((tn[m] >= 0) & (th_(tn[m]) == 2025)).sum(1).mean()), 3),
+                        "duatingkat_tanam_2025_per_piksel": round(float(((tl[m] >= 0) & (th_(tl[m]) == 2025)).sum(1).mean()), 3)}
     f20, f22, panjang = fitur_piksel(v, hari)
     jr = jrc.ravel()[sel].astype(float) if jrc is not None else np.full(len(sel), np.nan)
     jr[jr == 255] = np.nan
     zk = zona.ravel()[sel]
     nev = (tn >= 0).sum(1); nevl = (tl >= 0).sum(1)
-    out = {"blok": bid, "orbit": str(k), "n_tanggal": len(tgl), "jrc_ada": jrc is not None, "per_kec": {}}
+    out = {"blok": bid, "orbit": str(k), "n_tanggal": len(tgl), "jrc_ada": jrc is not None, "per_kec": {}, "pertanian_wc": acak}
     q = lambda x: [round(float(y), 3) for y in np.nanpercentile(x, [10, 25, 50, 75, 90])] if np.isfinite(x).any() else []
     for z in pilih:
         nm = fitur[z - 1]["properties"]["kecamatan"]
@@ -717,7 +747,8 @@ def diagnosa(bid, kec):
         w = csv.writer(fh); w.writerow(["grup", "kecamatan", "lon", "lat", "jrc", "f22", "panjang", "tanam"] + tgl)
         for z in pilih:
             nm = fitur[z - 1]["properties"]["kecamatan"]
-            for g, m in (("terdeteksi", (zk == z) & (nev > 0)), ("longgar_saja", (zk == z) & (nev == 0) & (nevl > 0))):
+            for g, m in (("terdeteksi", (zk == z) & (nev > 0)), ("longgar_saja", (zk == z) & (nev == 0) & (nevl > 0)),
+                         ("wc40_acak", (zk == z) & c40)):
                 idx = np.flatnonzero(m)
                 for j in (rng.choice(idx, min(40, len(idx)), replace=False) if len(idx) else []):
                     w.writerow([g, nm, round(bb[0] + (xx[j] + 0.5) * RES, 5), round(bb[3] - (yy[j] + 0.5) * RES, 5),
