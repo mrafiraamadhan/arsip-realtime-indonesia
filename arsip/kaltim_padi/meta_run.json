@@ -1,0 +1,45 @@
+{
+ "blok": {
+  "4_4": {
+   "orbit": [
+    {
+     "orbit": "descending-32",
+     "tanggal_awal": "2023-09-02",
+     "tanggal_akhir": "2026-12-10",
+     "n_tanggal": 85,
+     "tutup": 1.0
+    }
+   ],
+   "epoch": "2023-09-01",
+   "dibuat": "2026-12-16T01:03:22.882331+00:00"
+  },
+  "7_2": {
+   "orbit": [
+    {
+     "orbit": "descending-105",
+     "tanggal_awal": "2023-09-07",
+     "tanggal_akhir": "2026-12-03",
+     "n_tanggal": 91,
+     "tutup": 1.0
+    }
+   ],
+   "epoch": "2023-09-01",
+   "dibuat": "2026-12-16T01:06:00.056290+00:00"
+  }
+ },
+ "aturan": {
+  "RENDAH": -19.5,
+  "NAIK": 5.0,
+  "PUNCAK_MIN": -18.5,
+  "JEDA_PUNCAK": [
+   35,
+   110
+  ],
+  "GENANG_MAKS": 65,
+  "PISAH": 70,
+  "AIR_FRAKSI": 0.45,
+  "UMUR_PANEN": 100,
+  "RES": 0.0004
+ },
+ "dibuat": "2026-12-16T01:06:32.265018+00:00"
+}
