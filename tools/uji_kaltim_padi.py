@@ -44,7 +44,7 @@ def dari_hdx():
         kol = [f[0] for f in sf.fields[1:]]
         print("  adm3:", nama[0], kol, flush=True)
         low = {k.lower(): k for k in kol}
-        kpc = next((low[k] for k in low if re.fullmatch(r"adm3_?pcode", k)), None)
+        kpc = low.get("adm3_srcid") or next((low[k] for k in low if re.fullmatch(r"adm3_?pcode", k)), None)
         knm = next((low[k] for k in ("adm3_en", "adm3_name", "adm3_id", "adm3_ref", "name") if k in low), None)
         print("  kolom kode/nama:", kpc, knm, flush=True)
         out, contoh = [], []
