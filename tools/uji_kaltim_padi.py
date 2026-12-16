@@ -23,32 +23,41 @@ KELUAR = "arsip/kaltim_padi"
 def dari_hdx():
     import shapefile
     meta = requests.get("https://data.humdata.org/api/3/action/package_show?id=cod-ab-idn", headers=UA, timeout=60).json()
-    for r in meta["result"]["resources"]:
-        print("  HDX:", r.get("name"), r.get("format"), r.get("url"), flush=True)
-    for r in meta["result"]["resources"]:
+    res = meta["result"]["resources"]
+    res = sorted(res, key=lambda r: 0 if "shp" in (r.get("format") or "").lower() else 1)
+    for r in res:
         url = r["url"]
-        if not ("shp" in (r.get("format") or "").lower() or url.lower().endswith(".zip")):
+        if not ("shp" in (r.get("format") or "").lower()):
             continue
+        print("  unduh", url, flush=True)
         try:
             z = zipfile.ZipFile(io.BytesIO(requests.get(url, headers=UA, timeout=900).content))
         except Exception as e:
             print("  gagal", url, e, flush=True); continue
-        nama = [n for n in z.namelist() if n.lower().endswith(".shp") and "adm3" in n.lower()]
+        shp = [n for n in z.namelist() if n.lower().endswith(".shp")]
+        print("  isi zip:", shp, flush=True)
+        nama = [n for n in shp if re.search(r"adm(in)?_?3|level_?3", n.lower())]
         if not nama:
             continue
         b = nama[0][:-4]
         sf = shapefile.Reader(shp=io.BytesIO(z.read(b + ".shp")), dbf=io.BytesIO(z.read(b + ".dbf")))
         kol = [f[0] for f in sf.fields[1:]]
         print("  adm3:", nama[0], kol, flush=True)
-        out = []
+        low = {k.lower(): k for k in kol}
+        kpc = next((low[k] for k in low if re.fullmatch(r"adm3_?pcode", k)), None)
+        knm = next((low[k] for k in ("adm3_en", "adm3_name", "adm3_id", "adm3_ref", "name") if k in low), None)
+        print("  kolom kode/nama:", kpc, knm, flush=True)
+        out, contoh = [], []
         for sr in sf.iterShapeRecords():
             p = dict(zip(kol, sr.record))
-            pc = str(p.get("ADM3_PCODE") or "")
-            kode = re.sub(r"\D", "", pc)
+            kode = re.sub(r"\D", "", str(p.get(kpc) or ""))
+            if len(contoh) < 3:
+                contoh.append(p)
             if kode[:4] in KAB:
                 out.append({"type": "Feature", "geometry": sr.shape.__geo_interface__,
                             "properties": {"kode_kec": kode, "kode_kab": kode[:4], "kabupaten": KAB[kode[:4]],
-                                           "kecamatan": str(p.get("ADM3_EN") or p.get("ADM3_ID") or "").strip()}})
+                                           "kecamatan": str(p.get(knm) or "").strip()}})
+        print("  contoh rekaman:", contoh, flush=True)
         if out:
             return out, "COD-AB Indonesia (BPS) via HDX, " + nama[0]
     return None, None
@@ -58,6 +67,7 @@ def dari_geoboundaries():
     def unduh(level, rilis):
         r = requests.get(f"https://www.geoboundaries.org/api/current/{rilis}/IDN/{level}/", headers=UA, timeout=60)
         if r.status_code != 200 or not r.text.strip().startswith("{"):
+            print(f"  geoBoundaries {rilis} {level}: HTTP {r.status_code}", flush=True)
             return None
         m = r.json()
         return requests.get(m.get("simplifiedGeometryGeoJSON") or m["gjDownloadURL"], headers=UA, timeout=600).json()
