@@ -495,15 +495,79 @@ def gabung():
         print(f"  {k}: " + ", ".join(f"{a} {b:,.0f} ha" for a, b in sorted(per.items())), flush=True)
 
 
+
+# ---------------------------------------------------------------- diagnosa
+def diagnosa(bid, kec):
+    """Deret VH asli & corong aturan untuk kecamatan tertentu di satu blok (untuk menala ambang)."""
+    r, c = map(int, bid.split("_"))
+    bb = bb_blok(r, c)
+    grid = from_origin(bb[0], bb[3], RES, RES)
+    fitur = muat_batas()
+    pilih = [i + 1 for i, f in enumerate(fitur) if f["properties"]["kode_kec"] in kec]
+    zona = rasterize([(f["geometry"], i + 1) for i, f in enumerate(fitur)], out_shape=(NB, NB),
+                     transform=grid, fill=0, dtype="int16")
+    sel = np.flatnonzero(np.isin(zona.ravel(), pilih))
+    items = cari_item(bb)
+    tutup, ntgl, k, its = pilih_orbit(items, bb)[0]
+    VH, tgl, plat = baca_stack(sorted(its, key=lambda i: i.datetime), bb, grid)
+    koreksi_tanggal(VH, zona)
+    hari = np.array([(date.fromisoformat(t) - EPOCH).days for t in tgl])
+    v = VH.reshape(len(tgl), -1)[:, sel].astype("float32")
+    with np.errstate(all="ignore"):
+        q = np.nanpercentile(v, [5, 50, 95], axis=0)
+    amp = q[2] - q[0]
+    out = {"blok": bid, "orbit": f"{k}", "n_tanggal": len(tgl), "n_piksel": int(len(sel)),
+           "amp_ge": {str(a): int((amp >= a).sum()) for a in (3, 4, 5, 6, 7, 8)},
+           "p5_persentil_amp6": np.nanpercentile(q[0][amp >= 6], [10, 25, 50, 75, 90]).round(2).tolist() if (amp >= 6).any() else [],
+           "p95_persentil_amp6": np.nanpercentile(q[2][amp >= 6], [10, 25, 50, 75, 90]).round(2).tolist() if (amp >= 6).any() else []}
+    global RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS
+    asli = (RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS)
+    varian = {}
+    for nama, (rd, nk, pk, gm) in {"asli": asli, "rendah-18": (-18.0, NAIK, PUNCAK_MIN, GENANG_MAKS),
+                                   "rendah-17": (-17.0, NAIK, PUNCAK_MIN, GENANG_MAKS),
+                                   "naik4": (RENDAH, 4.0, PUNCAK_MIN, GENANG_MAKS),
+                                   "puncak-19.5": (RENDAH, NAIK, -19.5, GENANG_MAKS),
+                                   "genang90": (RENDAH, NAIK, PUNCAK_MIN, 90),
+                                   "longgar": (-17.5, 4.0, -19.0, 90)}.items():
+        RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS = rd, nk, pk, gm
+        tn, _ = deteksi(v, hari)
+        th = (np.datetime64(EPOCH.isoformat()) + np.where(tn >= 0, tn, 0).astype("timedelta64[D]")).astype("datetime64[Y]").astype(int) + 1970
+        varian[nama] = {"piksel_bertanam": int((tn[:, 0] >= 0).sum()),
+                        "tanam_2025": int(((tn >= 0) & (th == 2025)).sum()),
+                        "piksel_tanam_2025": int(((tn >= 0) & (th == 2025)).any(1).sum())}
+    RENDAH, NAIK, PUNCAK_MIN, GENANG_MAKS = asli
+    out["varian"] = varian
+    out["ha_per_piksel"] = round(ha_piksel((bb[1] + bb[3]) / 2), 4)
+    os.makedirs(f"{KELUAR}/uji", exist_ok=True)
+    json.dump(out, open(f"{KELUAR}/uji/diag_{bid}.json", "w"), indent=1)
+    print(json.dumps(out, indent=1), flush=True)
+    rng = np.random.default_rng(0)
+    tn, _ = deteksi(v, hari)
+    grup = {"amp6_tdk_terdeteksi": np.flatnonzero((amp >= 6) & (tn[:, 0] < 0)),
+            "amp6_terdeteksi": np.flatnonzero((amp >= 6) & (tn[:, 0] >= 0)),
+            "acak": np.arange(len(sel))}
+    yy, xx = np.divmod(sel, NB)
+    with open(f"{KELUAR}/uji/diag_{bid}_deret.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["grup", "lon", "lat", "kode_kec", "tanam"] + tgl)
+        for g, idx in grup.items():
+            for j in rng.choice(idx, min(150, len(idx)), replace=False) if len(idx) else []:
+                w.writerow([g, round(bb[0] + (xx[j] + 0.5) * RES, 5), round(bb[3] - (yy[j] + 0.5) * RES, 5),
+                            fitur[zona.ravel()[sel[j]] - 1]["properties"]["kode_kec"],
+                            ";".join(str(x) for x in tn[j] if x >= 0)] + [round(float(x), 1) if np.isfinite(x) else "" for x in v[:, j]])
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("perintah", choices=["rencana", "blok", "gabung"])
+    ap.add_argument("perintah", choices=["rencana", "blok", "gabung", "diagnosa"])
+    ap.add_argument("--kec", default="")
     ap.add_argument("--id")
     a = ap.parse_args()
     if a.perintah == "rencana":
         rencana()
     elif a.perintah == "blok":
         proses_blok(a.id)
+    elif a.perintah == "diagnosa":
+        diagnosa(a.id, a.kec.split(","))
     else:
         gabung()
 
