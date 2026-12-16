@@ -1,0 +1,2195 @@
+{
+ "doi": [
+  {
+   "doi": "10.1016/j.rse.2011.05.028",
+   "judul": "GMES Sentinel-1 mission",
+   "penulis": [
+    "Torres, Ramon",
+    "Snoeij, Paul",
+    "Geudtner, Dirk",
+    "Bibby, David",
+    "Davidson, Malcolm",
+    "Attema, Evert",
+    "Potin, Pierre",
+    "Rommen, BjÖrn",
+    "Floury, Nicolas",
+    "Brown, Mike",
+    "Traver, Ignacio Navas",
+    "Deghaye, Patrick",
+    "Duesmann, Berthyl",
+    "Rosich, Betlem",
+    "Miranda, Nuno",
+    "Bruno, Claudio",
+    "L'Abbate, Michelangelo",
+    "Croci, Renato",
+    "Pietropaolo, Andrea",
+    "Huchler, Markus",
+    "Rostan, Friedhelm"
+   ],
+   "jurnal": "Remote Sensing of Environment",
+   "issn": [
+    "0034-4257"
+   ],
+   "tahun": 2012,
+   "volume": "120",
+   "nomor": null,
+   "halaman": "9-24",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Elsevier BV",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing of Environment",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Elsevier BV",
+    "type": "journal",
+    "issn": [
+     "0034-4257",
+     "1879-0704"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/rs61110773",
+   "judul": "Towards an Operational SAR-Based Rice Monitoring System in Asia: Examples from 13 Demonstration Sites across Asia in the RIICE Project",
+   "penulis": [
+    "Nelson, Andrew",
+    "Setiyono, Tri",
+    "Rala, Arnel",
+    "Quicho, Emma",
+    "Raviz, Jeny",
+    "Abonete, Prosperidad",
+    "Maunahan, Aileen",
+    "Garcia, Cornelia",
+    "Bhatti, Hannah",
+    "Villano, Lorena",
+    "Thongbai, Pongmanee",
+    "Holecz, Francesco",
+    "Barbieri, Massimo",
+    "Collivignarelli, Francesco",
+    "Gatti, Luca",
+    "Quilang, Eduardo",
+    "Mabalay, Mary",
+    "Mabalot, Pristine",
+    "Barroga, Mabel",
+    "Bacong, Alfie",
+    "Detoito, Norlyn",
+    "Berja, Glorie",
+    "Varquez, Frenciso",
+    "Wahyunto",
+    "Kuntjoro, Dwi",
+    "Murdiyati, Sri",
+    "Pazhanivelan, Sellaperumal",
+    "Kannan, Pandian",
+    "Mary, Petchimuthu",
+    "Subramanian, Elangovan",
+    "Rakwatin, Preesan",
+    "Intrman, Amornrat",
+    "Setapayak, Thana",
+    "Lertna, Sommai",
+    "Minh, Vo",
+    "Tuan, Vo",
+    "Duong, Trinh",
+    "Quyen, Nguyen",
+    "Van Kham, Duong",
+    "Hin, Sarith",
+    "Veasna, Touch",
+    "Yadav, Manoj",
+    "Chin, Chharom",
+    "Ninh, Nguyen"
+   ],
+   "jurnal": "Remote Sensing",
+   "issn": [
+    "2072-4292"
+   ],
+   "tahun": 2014,
+   "volume": "6",
+   "nomor": "11",
+   "halaman": "10773-10812",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2072-4292"
+    ]
+   }
+  },
+  {
+   "doi": "10.1080/2150704x.2016.1225172",
+   "judul": "Mapping rice extent and cropping scheme in the Mekong Delta using Sentinel-1A data",
+   "penulis": [
+    "Nguyen, Duy Ba",
+    "Gruber, Alexander",
+    "Wagner, Wolfgang"
+   ],
+   "jurnal": "Remote Sensing Letters",
+   "issn": [
+    "2150-704X",
+    "2150-7058"
+   ],
+   "tahun": 2016,
+   "volume": "7",
+   "nomor": "12",
+   "halaman": "1209-1218",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Informa UK Limited",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing Letters",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Taylor & Francis",
+    "type": "journal",
+    "issn": [
+     "2150-704X",
+     "2150-7058"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/rs11070887",
+   "judul": "Mapping Paddy Rice Using Sentinel-1 SAR Time Series in Camargue, France",
+   "penulis": [
+    "Bazzi, Hassan",
+    "Baghdadi, Nicolas",
+    "El Hajj, Mohammad",
+    "Zribi, Mehrez",
+    "Minh, Dinh Ho Tong",
+    "Ndikumana, Emile",
+    "Courault, Dominique",
+    "Belhouchette, Hatem"
+   ],
+   "jurnal": "Remote Sensing",
+   "issn": [
+    "2072-4292"
+   ],
+   "tahun": 2019,
+   "volume": "11",
+   "nomor": "7",
+   "halaman": "887",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2072-4292"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/rs9020119",
+   "judul": "Monitoring Rice Agriculture across Myanmar Using Time Series Sentinel-1 Assisted by Landsat-8 and PALSAR-2",
+   "penulis": [
+    "Torbick, Nathan",
+    "Chowdhury, Diya",
+    "Salas, William",
+    "Qi, Jiaguo"
+   ],
+   "jurnal": "Remote Sensing",
+   "issn": [
+    "2072-4292"
+   ],
+   "tahun": 2017,
+   "volume": "9",
+   "nomor": "2",
+   "halaman": "119",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2072-4292"
+    ]
+   }
+  },
+  {
+   "doi": "10.1016/j.jag.2018.07.022",
+   "judul": "Estimating rice production in the Mekong Delta, Vietnam, utilizing time series of Sentinel-1 SAR data",
+   "penulis": [
+    "Clauss, Kersten",
+    "Ottinger, Marco",
+    "Leinenkugel, Patrick",
+    "Kuenzer, Claudia"
+   ],
+   "jurnal": "International Journal of Applied Earth Observation and Geoinformation",
+   "issn": [
+    "1569-8432"
+   ],
+   "tahun": 2018,
+   "volume": "73",
+   "nomor": null,
+   "halaman": "574-585",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Elsevier BV",
+   "openalex_sumber": {
+    "display_name": "International Journal of Applied Earth Observation and Geoinformation",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Elsevier BV",
+    "type": "journal",
+    "issn": [
+     "0303-2434",
+     "1569-8432",
+     "1872-826X"
+    ]
+   }
+  },
+  {
+   "doi": "10.1016/j.isprsjprs.2016.05.010",
+   "judul": "Evolution of regional to global paddy rice mapping methods: A review",
+   "penulis": [
+    "Dong, Jinwei",
+    "Xiao, Xiangming"
+   ],
+   "jurnal": "ISPRS Journal of Photogrammetry and Remote Sensing",
+   "issn": [
+    "0924-2716"
+   ],
+   "tahun": 2016,
+   "volume": "119",
+   "nomor": null,
+   "halaman": "214-227",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Elsevier BV",
+   "openalex_sumber": {
+    "display_name": "ISPRS Journal of Photogrammetry and Remote Sensing",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Elsevier BV",
+    "type": "journal",
+    "issn": [
+     "0924-2716",
+     "1872-8235"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/rs11141666",
+   "judul": "Automated Near-Real-Time Mapping and Monitoring of Rice Extent, Cropping Patterns, and Growth Stages in Southeast Asia Using Sentinel-1 Time Series on a Google Earth Engine Platform",
+   "penulis": [
+    "Rudiyanto",
+    "Minasny, Budiman",
+    "Shah, Ramisah",
+    "Che Soh, Norhidayah",
+    "Arif, Chusnul",
+    "Indra Setiawan, Budi"
+   ],
+   "jurnal": "Remote Sensing",
+   "issn": [
+    "2072-4292"
+   ],
+   "tahun": 2019,
+   "volume": "11",
+   "nomor": "14",
+   "halaman": "1666",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2072-4292"
+    ]
+   }
+  },
+  {
+   "doi": "10.1109/lgrs.2018.2865816",
+   "judul": "Sen4Rice: A Processing Chain for Differentiating Early and Late Transplanted Rice Using Time-Series Sentinel-1 SAR Data With Google Earth Engine",
+   "penulis": [
+    "Mandal, Dipankar",
+    "Kumar, Vineet",
+    "Bhattacharya, Avik",
+    "Rao, Yalamanchili Subrahmanyeswara",
+    "Siqueira, Paul",
+    "Bera, Soumen"
+   ],
+   "jurnal": "IEEE Geoscience and Remote Sensing Letters",
+   "issn": [
+    "1545-598X",
+    "1558-0571"
+   ],
+   "tahun": 2018,
+   "volume": "15",
+   "nomor": "12",
+   "halaman": "1947-1951",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "openalex_sumber": {
+    "display_name": "IEEE Geoscience and Remote Sensing Letters",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Institute of Electrical and Electronics Engineers",
+    "type": "journal",
+    "issn": [
+     "1545-598X",
+     "1558-0571"
+    ]
+   }
+  },
+  {
+   "doi": "10.1109/tgrs.2017.2765248",
+   "judul": "Efficient Thermal Noise Removal for Sentinel-1 TOPSAR Cross-Polarization Channel",
+   "penulis": [
+    "Park, Jeong-Won",
+    "Korosov, Anton A.",
+    "Babiker, Mohamed",
+    "Sandven, Stein",
+    "Won, Joong-Sun"
+   ],
+   "jurnal": "IEEE Transactions on Geoscience and Remote Sensing",
+   "issn": [
+    "0196-2892",
+    "1558-0644"
+   ],
+   "tahun": 2018,
+   "volume": "56",
+   "nomor": "3",
+   "halaman": "1555-1565",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "openalex_sumber": {
+    "display_name": "IEEE Transactions on Geoscience and Remote Sensing",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Institute of Electrical and Electronics Engineers",
+    "type": "journal",
+    "issn": [
+     "0196-2892",
+     "1558-0644"
+    ]
+   }
+  },
+  {
+   "doi": "10.1080/01431161.2017.1420938",
+   "judul": "SAR-based detection of flooded vegetation – a review of characteristics and approaches",
+   "penulis": [
+    "Tsyganskaya, Viktoriya",
+    "Martinis, Sandro",
+    "Marzahn, Philip",
+    "Ludwig, Ralf"
+   ],
+   "jurnal": "International Journal of Remote Sensing",
+   "issn": [
+    "0143-1161",
+    "1366-5901"
+   ],
+   "tahun": 2018,
+   "volume": "39",
+   "nomor": "8",
+   "halaman": "2255-2293",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Informa UK Limited",
+   "openalex_sumber": {
+    "display_name": "International Journal of Remote Sensing",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Taylor & Francis",
+    "type": "journal",
+    "issn": [
+     "0143-1161",
+     "1366-5901"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/rs9050440",
+   "judul": "Large-Scale Assessment of Coastal Aquaculture Ponds with Sentinel-1 Time Series Data",
+   "penulis": [
+    "Ottinger, Marco",
+    "Clauss, Kersten",
+    "Kuenzer, Claudia"
+   ],
+   "jurnal": "Remote Sensing",
+   "issn": [
+    "2072-4292"
+   ],
+   "tahun": 2017,
+   "volume": "9",
+   "nomor": "5",
+   "halaman": "440",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2072-4292"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/rs14164101",
+   "judul": "Global 10 m Land Use Land Cover Datasets: A Comparison of Dynamic World, World Cover and Esri Land Cover",
+   "penulis": [
+    "Venter, Zander S.",
+    "Barton, David N.",
+    "Chakraborty, Tirthankar",
+    "Simensen, Trond",
+    "Singh, Geethen"
+   ],
+   "jurnal": "Remote Sensing",
+   "issn": [
+    "2072-4292"
+   ],
+   "tahun": 2022,
+   "volume": "14",
+   "nomor": "16",
+   "halaman": "4101",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2072-4292"
+    ]
+   }
+  },
+  {
+   "doi": "10.5194/hess-21-2579-2017",
+   "judul": "Hydrology of inland tropical lowlands: the Kapuas and Mahakam wetlands",
+   "penulis": [
+    "Hidayat, Hidayat",
+    "Teuling, Adriaan J.",
+    "Vermeulen, Bart",
+    "Taufik, Muh",
+    "Kastner, Karl",
+    "Geertsema, Tjitske J.",
+    "Bol, Dinja C. C.",
+    "Hoekman, Dirk H.",
+    "Haryani, Gadis Sri",
+    "Van Lanen, Henny A. J.",
+    "Delinom, Robert M.",
+    "Dijksma, Roel",
+    "Anshari, Gusti Z.",
+    "Ningsih, Nining S.",
+    "Uijlenhoet, Remko",
+    "Hoitink, Antonius J. F."
+   ],
+   "jurnal": "Hydrology and Earth System Sciences",
+   "issn": [
+    "1607-7938"
+   ],
+   "tahun": 2017,
+   "volume": "21",
+   "nomor": "5",
+   "halaman": "2579-2594",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Copernicus GmbH",
+   "openalex_sumber": {
+    "display_name": "Hydrology and earth system sciences",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Copernicus Publications",
+    "type": "journal",
+    "issn": [
+     "1027-5606",
+     "1607-7938"
+    ]
+   }
+  },
+  {
+   "doi": "10.1016/j.erss.2020.101476",
+   "judul": "Political ecologies of the post-mining landscape: Activism, resistance, and legal struggles over Kalimantan's coal mines",
+   "penulis": [
+    "Toumbourou, Tessa",
+    "Muhdar, Muhamad",
+    "Werner, Tim",
+    "Bebbington, Anthony"
+   ],
+   "jurnal": "Energy Research &amp; Social Science",
+   "issn": [
+    "2214-6296"
+   ],
+   "tahun": 2020,
+   "volume": "65",
+   "nomor": null,
+   "halaman": "101476",
+   "artikel": "101476",
+   "tipe": "journal-article",
+   "penerbit": "Elsevier BV",
+   "openalex_sumber": {
+    "display_name": "Energy Research & Social Science",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Elsevier BV",
+    "type": "journal",
+    "issn": [
+     "2214-6296",
+     "2214-6326"
+    ]
+   }
+  },
+  {
+   "doi": "10.1007/s11273-011-9244-4",
+   "galat": 404
+  },
+  {
+   "doi": "10.1016/j.jssas.2012.05.002",
+   "judul": "The dynamics of rice production in Indonesia 1961–2009",
+   "penulis": [
+    "Panuju, Dyah R.",
+    "Mizuno, Kei",
+    "Trisasongko, Bambang H."
+   ],
+   "jurnal": "Journal of the Saudi Society of Agricultural Sciences",
+   "issn": [
+    "1658-077X"
+   ],
+   "tahun": 2013,
+   "volume": "12",
+   "nomor": "1",
+   "halaman": "27-37",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Springer Science and Business Media LLC",
+   "openalex_sumber": {
+    "display_name": "Journal of the Saudi Society of Agricultural Sciences",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Springer Science+Business Media",
+    "type": "journal",
+    "issn": [
+     "1658-077X"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/ijgi9110663",
+   "judul": "Combination of Landsat 8 OLI and Sentinel-1 SAR Time-Series Data for Mapping Paddy Fields in Parts of West and Central Java Provinces, Indonesia",
+   "penulis": [
+    "Arjasakusuma, Sanjiwana",
+    "Swahyu Kusuma, Sandiaga",
+    "Rafif, Raihan",
+    "Saringatin, Siti",
+    "Wicaksono, Pramaditya"
+   ],
+   "jurnal": "ISPRS International Journal of Geo-Information",
+   "issn": [
+    "2220-9964"
+   ],
+   "tahun": 2020,
+   "volume": "9",
+   "nomor": "11",
+   "halaman": "663",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "ISPRS International Journal of Geo-Information",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2220-9964"
+    ]
+   }
+  },
+  {
+   "doi": "10.1080/23276665.2014.911489",
+   "judul": "Rice production in Indonesia: policy and performance",
+   "penulis": [
+    "Mariyono, Joko"
+   ],
+   "jurnal": "Asia Pacific Journal of Public Administration",
+   "issn": [
+    "2327-6665",
+    "2327-6673"
+   ],
+   "tahun": 2014,
+   "volume": "36",
+   "nomor": "2",
+   "halaman": "123-134",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "Informa UK Limited",
+   "openalex_sumber": {
+    "display_name": "Asia Pacific Journal of Public Administration",
+    "is_in_doaj": false,
+    "is_core": true,
+    "host_organization_name": "Taylor & Francis",
+    "type": "journal",
+    "issn": [
+     "2327-6673",
+     "2327-6665"
+    ]
+   }
+  },
+  {
+   "doi": "10.3390/rs10081200",
+   "judul": "Mapping up-to-Date Paddy Rice Extent at 10 M Resolution in China through the Integration of Optical and Synthetic Aperture Radar Images",
+   "penulis": [
+    "Zhang, Xin",
+    "Wu, Bingfang",
+    "Ponce-Campos, Guillermo E.",
+    "Zhang, Miao",
+    "Chang, Sheng",
+    "Tian, Fuyou"
+   ],
+   "jurnal": "Remote Sensing",
+   "issn": [
+    "2072-4292"
+   ],
+   "tahun": 2018,
+   "volume": "10",
+   "nomor": "8",
+   "halaman": "1200",
+   "artikel": null,
+   "tipe": "journal-article",
+   "penerbit": "MDPI AG",
+   "openalex_sumber": {
+    "display_name": "Remote Sensing",
+    "is_in_doaj": true,
+    "is_core": true,
+    "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+    "type": "journal",
+    "issn": [
+     "2072-4292"
+    ]
+   }
+  }
+ ],
+ "cari": [
+  {
+   "kueri": "Mapping Paddy Rice in Rice-Wetland Coexistence Zone by Integrating Sentinel-1 and Sentinel-2 Data",
+   "hasil": [
+    {
+     "doi": "10.3390/agriculture14030345",
+     "judul": "Mapping Paddy Rice in Rice–Wetland Coexistence Zone by Integrating Sentinel-1 and Sentinel-2 Data",
+     "penulis": [
+      "Huang, Duan",
+      "Xu, Lijie",
+      "Zou, Shilin",
+      "Liu, Bo",
+      "Li, Hengkai",
+      "Pu, Luoman",
+      "Chi, Hong"
+     ],
+     "jurnal": "Agriculture",
+     "issn": [
+      "2077-0472"
+     ],
+     "tahun": 2024,
+     "volume": "14",
+     "nomor": "3",
+     "halaman": "345",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "MDPI AG",
+     "openalex_sumber": {
+      "display_name": "Agriculture",
+      "is_in_doaj": true,
+      "is_core": true,
+      "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+      "type": "journal",
+      "issn": [
+       "2077-0472"
+      ]
+     }
+    },
+    {
+     "doi": "10.21203/rs.3.rs-10944003/v1",
+     "judul": "Multi‑Sensor Deep Learning for Smallholder Paddy Rice Mapping with Sentinel‑1 SAR and Sentinel‑2 Optical Imagery",
+     "penulis": [
+      "Onojeghuo, Alex Okiemute",
+      "Onojeghuo, Ajoke Ruth"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2026,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "Springer Science and Business Media LLC",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.20944/preprints202105.0489.v1",
+     "judul": "Monitoring Watering Practices on European Rice Paddy Fields with Sentinel-1: Characterizing European Rice in Multitemporal SAR Sequences for Mapping and Traceability Purposes",
+     "penulis": [
+      "Marzi, David",
+      "Dell'Acqua, Fabio"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2021,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "MDPI AG",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.1016/j.asr.2019.08.042",
+     "judul": "Mapping paddy rice by the object-based random forest method using time series Sentinel-1/Sentinel-2 data",
+     "penulis": [
+      "Cai, Yaotong",
+      "Lin, Hui",
+      "Zhang, Meng"
+     ],
+     "jurnal": "Advances in Space Research",
+     "issn": [
+      "0273-1177"
+     ],
+     "tahun": 2019,
+     "volume": "64",
+     "nomor": "11",
+     "halaman": "2233-2244",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Elsevier BV"
+    },
+    {
+     "doi": "10.3390/rs17061033",
+     "judul": "Paddy Rice Mapping in Hainan Island Using Time-Series Sentinel-1 SAR Data and Deep Learning",
+     "penulis": [
+      "Shen, Guozhuang",
+      "Liao, Jingjuan"
+     ],
+     "jurnal": "Remote Sensing",
+     "issn": [
+      "2072-4292"
+     ],
+     "tahun": 2025,
+     "volume": "17",
+     "nomor": "6",
+     "halaman": "1033",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "MDPI AG"
+    }
+   ]
+  },
+  {
+   "kueri": "Unsupervised mapping of rice paddy fields and their inundation patterns using Sentinel-1 SAR images and GIS",
+   "hasil": [
+    {
+     "doi": "10.1080/22797254.2025.2484711",
+     "judul": "Unsupervised mapping of rice paddy fields and their inundation patterns using Sentinel-1 SAR images and GIS",
+     "penulis": [
+      "McGiven, Lauren E.",
+      "Müller, Marc F."
+     ],
+     "jurnal": "European Journal of Remote Sensing",
+     "issn": [
+      "2279-7254"
+     ],
+     "tahun": 2025,
+     "volume": "58",
+     "nomor": "1",
+     "halaman": null,
+     "artikel": "2484711",
+     "tipe": "journal-article",
+     "penerbit": "Informa UK Limited",
+     "openalex_sumber": {
+      "display_name": "European Journal of Remote Sensing",
+      "is_in_doaj": true,
+      "is_core": true,
+      "host_organization_name": "Taylor & Francis",
+      "type": "journal",
+      "issn": [
+       "2279-7254"
+      ]
+     }
+    },
+    {
+     "doi": "10.20944/preprints202105.0489.v1",
+     "judul": "Monitoring Watering Practices on European Rice Paddy Fields with Sentinel-1: Characterizing European Rice in Multitemporal SAR Sequences for Mapping and Traceability Purposes",
+     "penulis": [
+      "Marzi, David",
+      "Dell'Acqua, Fabio"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2021,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "MDPI AG",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.3390/rs12101622",
+     "judul": "Mapping Paddy Fields in Japan by Using a Sentinel-1 SAR Time Series Supplemented by Sentinel-2 Images on Google Earth Engine",
+     "penulis": [
+      "Inoue, Shimpei",
+      "Ito, Akihiko",
+      "Yonezawa, Chinatsu"
+     ],
+     "jurnal": "Remote Sensing",
+     "issn": [
+      "2072-4292"
+     ],
+     "tahun": 2020,
+     "volume": "12",
+     "nomor": "10",
+     "halaman": "1622",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "MDPI AG",
+     "openalex_sumber": {
+      "display_name": "Remote Sensing",
+      "is_in_doaj": true,
+      "is_core": true,
+      "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+      "type": "journal",
+      "issn": [
+       "2072-4292"
+      ]
+     }
+    },
+    {
+     "doi": "10.3390/agriculture10100483",
+     "judul": "Mapping Paddy Rice Using Weakly Supervised Long Short-Term Memory Network with Time Series Sentinel Optical and SAR Images",
+     "penulis": [
+      "Wang, Mo",
+      "Wang, Jing",
+      "Chen, Li"
+     ],
+     "jurnal": "Agriculture",
+     "issn": [
+      "2077-0472"
+     ],
+     "tahun": 2020,
+     "volume": "10",
+     "nomor": "10",
+     "halaman": "483",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "MDPI AG"
+    },
+    {
+     "doi": "10.21203/rs.3.rs-10944003/v1",
+     "judul": "Multi‑Sensor Deep Learning for Smallholder Paddy Rice Mapping with Sentinel‑1 SAR and Sentinel‑2 Optical Imagery",
+     "penulis": [
+      "Onojeghuo, Alex Okiemute",
+      "Onojeghuo, Ajoke Ruth"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2026,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "Springer Science and Business Media LLC"
+    }
+   ]
+  },
+  {
+   "kueri": "Penggunaan Systematic Point Sample Sebagai Area Master Frame dalam Mengestimasi Luas Panen Padi",
+   "hasil": [
+    {
+     "doi": "10.21009/jsa.06105",
+     "judul": "Penggunaan Systematic Point Sample sebagai Area Master Frame dalam Mengestimasi Luas Panen Padi",
+     "penulis": [
+      "Hazanul Zikra",
+      "Widyo Pura Buana"
+     ],
+     "jurnal": "Jurnal Statistika dan Aplikasinya",
+     "issn": [
+      "2620-8369"
+     ],
+     "tahun": 2022,
+     "volume": "6",
+     "nomor": "1",
+     "halaman": "49-61",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Negeri Jakarta",
+     "openalex_sumber": {
+      "display_name": "Jurnal Statistika dan Aplikasinya",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Jakarta State University",
+      "type": "journal",
+      "issn": [
+       "2620-8369"
+      ]
+     }
+    },
+    {
+     "doi": "10.29244/ijsa.v6i1p41-49",
+     "judul": "Study on Accuracy of Paddy Harvest Area Estimation on Area Sampling Frame Method",
+     "penulis": [
+      "Raharjo, Mulianto",
+      "Kurnia, Anang",
+      "Wijayanto, Hari"
+     ],
+     "jurnal": "Indonesian Journal of Statistics and Its Applications",
+     "issn": [
+      "2599-0802"
+     ],
+     "tahun": 2022,
+     "volume": "6",
+     "nomor": "1",
+     "halaman": "41-49",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Institut Pertanian Bogor",
+     "openalex_sumber": {
+      "display_name": "Indonesian Journal of Statistics and Its Applications",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Bogor Institute of Agriculture",
+      "type": "journal",
+      "issn": [
+       "2599-0802"
+      ]
+     }
+    },
+    {
+     "doi": "10.31219/osf.io/yftg7",
+     "judul": "ANALISIS PENGARUH LUAS LAHAN PANEN TERHADAP HASIL PANEN PADI DI JAWA TENGAH PADA TAHUN 2019",
+     "penulis": [
+      "Syaputra, Syahiena Maulana",
+      "Siregar, Daniel Kristopel",
+      "Riskianandaputri",
+      "Aprillia, Cahyaning"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2020,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "Center for Open Science",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.36520/jai.v9i2.195",
+     "judul": "Analisis Luas Panen dalam Memprediksi Produksi Padi di Kota Binjai Menggunakan Regresi Linear",
+     "penulis": [
+      "Malawika, Malawika",
+      "Alamsyah, Reza",
+      "Tarigan, Irwan Jani"
+     ],
+     "jurnal": "Jurnal Armada Informatika",
+     "issn": [
+      "2615-689X",
+      "2598-0416"
+     ],
+     "tahun": 2025,
+     "volume": "9",
+     "nomor": "2",
+     "halaman": "6-16",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "STMIK Methodist Binjai Community Research Institute"
+    },
+    {
+     "doi": "10.25157/ma.v9i2.10494",
+     "judul": "PENGARUH LUAS PANEN PADI DAN PENGGUNAAN INTERNET OLEH PETANI TERHADAP PRODUKSI PADI PADA WILAYAH KABUPATEN/KOTA DI PROVINSI JAWA TIMUR",
+     "penulis": [
+      "Listikarini, Dian Irsalina"
+     ],
+     "jurnal": "Mimbar Agribisnis : Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis",
+     "issn": [
+      "2579-8340",
+      "2460-4321"
+     ],
+     "tahun": 2023,
+     "volume": "9",
+     "nomor": "2",
+     "halaman": "2546",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Galuh Ciamis"
+    }
+   ]
+  },
+  {
+   "kueri": "Evaluasi Pelaksanaan Cetak Sawah di Provinsi Kalimantan Barat",
+   "hasil": [
+    {
+     "doi": "10.25181/jppt.v19i2.1569",
+     "judul": "Evaluasi Pelaksanaan Cetak Sawah Di Provinsi Kalimantan Barat",
+     "penulis": [
+      "Darwis, Valeriana"
+     ],
+     "jurnal": "Jurnal Penelitian Pertanian Terapan",
+     "issn": [
+      "2407-1781",
+      "1410-5020"
+     ],
+     "tahun": 2019,
+     "volume": "19",
+     "nomor": "2",
+     "halaman": "160",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Politeknik Negeri Lampung",
+     "openalex_sumber": {
+      "display_name": "Jurnal Penelitian Pertanian Terapan",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": null,
+      "type": "journal",
+      "issn": [
+       "1410-5020",
+       "2407-1781"
+      ]
+     }
+    },
+    {
+     "doi": "10.46730/jiana.v19i3.8005",
+     "judul": "EVALUASI PROGRAM CETAK SAWAH DI KABUPATEN LINGGA PROVINSI KEPULAUAN RIAU",
+     "penulis": [
+      "Hasril, Ardian",
+      "Muhammad, Adji Suradji",
+      "Prastya, Imam Yudhi"
+     ],
+     "jurnal": "JIANA ( Jurnal Ilmu Administrasi Negara )",
+     "issn": [
+      "2714-5581",
+      "1411-948X"
+     ],
+     "tahun": 2021,
+     "volume": "19",
+     "nomor": "3",
+     "halaman": "29",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Fakultas Ilmu Sosial dan Ilmu Politik Universitas Riau",
+     "openalex_sumber": {
+      "display_name": "JIANA ( Jurnal Ilmu Administrasi Negara )",
+      "is_in_doaj": true,
+      "is_core": false,
+      "host_organization_name": "Riau University",
+      "type": "journal",
+      "issn": [
+       "1411-948X",
+       "2714-5581"
+      ]
+     }
+    },
+    {
+     "doi": "10.30596/japk.v4i2.20596",
+     "judul": "PELAKSANAAN MONITORING DAN EVALUASI PADA BADAN PUBLIK UNTUK MENINGKATKAN KETERBUKAAN INFORMASI PUBLIK DI PROVINSI KALIMANTAN TENGAH",
+     "penulis": [],
+     "jurnal": "Jurnal Administrasi Publik dan Kebijakan (JAPK)",
+     "issn": [
+      "2807-6729"
+     ],
+     "tahun": 2024,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Muhammadiyah Sumatera Utara",
+     "openalex_sumber": {
+      "display_name": "Jurnal Administrasi Publik dan Kebijakan (JAPK)",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "North Sumatra Muhammadiyah University",
+      "type": "journal",
+      "issn": [
+       "2807-6729"
+      ]
+     }
+    },
+    {
+     "doi": "10.26418/jtsft.v21i1.59191",
+     "judul": "PENENTUAN WAKTU PELAKSANAAN PEKERJAAN PENINGKATAN STRUKTUR JALAN DI PROVINSI KALIMANTAN BARAT",
+     "penulis": [
+      "Chakim, Abdul",
+      "Priadi, Eka"
+     ],
+     "jurnal": "Jurnal TEKNIK-SIPIL",
+     "issn": [
+      "2632-8429",
+      "1412-3576"
+     ],
+     "tahun": 2021,
+     "volume": "21",
+     "nomor": "1",
+     "halaman": null,
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Tanjungpura University"
+    },
+    {
+     "doi": "10.21082/akp.v17n2.2019.123-137",
+     "judul": "Dampak dan Keberlanjutan Program Cetak Sawah di Kabupaten Katingan, Provinsi Kalimantan Tengah",
+     "penulis": [
+      "Mustapa, Lalu Ardhian",
+      "Purnamadewi, Yeti Lis",
+      "Dharmawan, Arya Hadi"
+     ],
+     "jurnal": "Analisis Kebijakan Pertanian",
+     "issn": [
+      "2549-7278",
+      "1693-2021"
+     ],
+     "tahun": 2023,
+     "volume": "17",
+     "nomor": "2",
+     "halaman": "123-137",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Pusat Sosial Ekonomi dan Kebijakan Pertanian"
+    }
+   ]
+  },
+  {
+   "kueri": "Kebijakan Menuju Kemandirian Beras di Kabupaten Banyumas Jawa Tengah",
+   "hasil": [
+    {
+     "doi": "10.29244/jkebijakan.v11i1.53470",
+     "judul": "KEBIJAKAN MENUJU KEMANDIRIAN BERAS, KASUS DI KABUPATEN BANYUMAS JAWA TENGAH",
+     "penulis": [
+      "Bondansari, Bondansari",
+      "Widiatmaka, Widiatmaka",
+      "Machfud, Machfud",
+      "Munibah, Khursatul",
+      "Ambarwulan, Wiwin"
+     ],
+     "jurnal": "RISALAH KEBIJAKAN PERTANIAN DAN LINGKUNGAN Rumusan Kajian Strategis Bidang Pertanian dan Lingkungan",
+     "issn": [
+      "2477-0299",
+      "2355-6226"
+     ],
+     "tahun": 2024,
+     "volume": "11",
+     "nomor": "1",
+     "halaman": "33-45",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Institut Pertanian Bogor",
+     "openalex_sumber": {
+      "display_name": "RISALAH KEBIJAKAN PERTANIAN DAN LINGKUNGAN Rumusan Kajian Strategis Bidang Pertanian dan Lingkungan",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Bogor Institute of Agriculture",
+      "type": "journal",
+      "issn": [
+       "2355-6226",
+       "2477-0299"
+      ]
+     }
+    },
+    {
+     "doi": "10.32424/dsc.v6i2.12784",
+     "judul": "Sosialisasi Geowisata Curug Ceheng di Lereng Gunung Slamet, Kabupaten Banyumas-Jawa Tengah",
+     "penulis": [],
+     "jurnal": "Darma Sabha Cendekia",
+     "issn": [],
+     "tahun": 2024,
+     "volume": null,
+     "nomor": null,
+     "halaman": "66-81",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Pusat Pengelolaan Jurnal Fakultas Ekonomi dan Bisnis Universitas Jenderal Soedirman",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.26740/independent.v4i3.65908",
+     "judul": "Analisis Aglomerasi Industri di kabupaten/Kota Jawa Tengah: Identifikasi dan Implikasi Kebijakan",
+     "penulis": [
+      "Rif'ah, Annisa Lailatur Rif'ah",
+      "Hidayati Putri, Risqy Noor"
+     ],
+     "jurnal": "Independent: Journal of Economics",
+     "issn": [
+      "2798-5008"
+     ],
+     "tahun": 2024,
+     "volume": "4",
+     "nomor": "3",
+     "halaman": "80-87",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Negeri Surabaya",
+     "openalex_sumber": {
+      "display_name": "Independent Journal of Economics",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Universitas Islam Negeri Sunan Ampel Surabaya",
+      "type": "journal",
+      "issn": [
+       "2798-5008"
+      ]
+     }
+    },
+    {
+     "doi": "10.37145/jak.v10i1.932",
+     "judul": "Antara Sawah dan Koperasi: Melindungi Lahan Pertanian Pangan Berkelanjutan (LP2B) di Tengah Tekanan Pembangunan KDMP di Kabupaten Banyumas",
+     "penulis": [
+      "Ma’rup, Muhammad"
+     ],
+     "jurnal": "Jurnal Analis Kebijakan",
+     "issn": [
+      "2714-5441",
+      "2580-4383"
+     ],
+     "tahun": 2026,
+     "volume": "10",
+     "nomor": "1",
+     "halaman": "104-110",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Pusat Pembinaan Analis Kebijkan, Lembaga Administrasi Negara"
+    },
+    {
+     "doi": "10.14710/jpk.1.2.65-74",
+     "judul": "PROSES PENENTUAN LOKASI MINAPOLITAN DI KABUPATEN BANYUMAS, PROVINSI JAWA TENGAH",
+     "penulis": [
+      "Aryany, Putry Ayu"
+     ],
+     "jurnal": "Jurnal Pengembangan Kota",
+     "issn": [
+      "2337-7062"
+     ],
+     "tahun": 2013,
+     "volume": "1",
+     "nomor": "2",
+     "halaman": "65",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Institute of Research and Community Services Diponegoro University (LPPM UNDIP)"
+    }
+   ]
+  },
+  {
+   "kueri": "area sampling frame paddy harvest area BPS simulation accuracy",
+   "hasil": [
+    {
+     "doi": "10.29244/ijsa.v6i1p41-49",
+     "judul": "Study on Accuracy of Paddy Harvest Area Estimation on Area Sampling Frame Method",
+     "penulis": [
+      "Raharjo, Mulianto",
+      "Kurnia, Anang",
+      "Wijayanto, Hari"
+     ],
+     "jurnal": "Indonesian Journal of Statistics and Its Applications",
+     "issn": [
+      "2599-0802"
+     ],
+     "tahun": 2022,
+     "volume": "6",
+     "nomor": "1",
+     "halaman": "41-49",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Institut Pertanian Bogor",
+     "openalex_sumber": {
+      "display_name": "Indonesian Journal of Statistics and Its Applications",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Bogor Institute of Agriculture",
+      "type": "journal",
+      "issn": [
+       "2599-0802"
+      ]
+     }
+    },
+    {
+     "doi": "10.2139/ssrn.5290244",
+     "judul": "Can Paddy Growing Phase Produce an Accurate Forecast of Paddy Harvested Area in Indonesia? Analysis of the Area Sampling Frame Results",
+     "penulis": [
+      "Ruslan, Kadir"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2025,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "Elsevier BV",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.7717/peerj.5824/table-3",
+     "judul": "Table 3: Results of area sampling with updated area sampling frame.",
+     "penulis": [],
+     "jurnal": "",
+     "issn": [],
+     "tahun": null,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "component",
+     "penerbit": "PeerJ",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.7717/peerj.5824/table-2",
+     "judul": "Table 2: Results of area sampling with non-updated area sampling frame.",
+     "penulis": [],
+     "jurnal": "",
+     "issn": [],
+     "tahun": null,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "component",
+     "penerbit": "PeerJ"
+    },
+    {
+     "doi": "10.2139/ssrn.3339173",
+     "judul": "Improving Paddy Rice Statistics Using Area Sampling Frame Technique",
+     "penulis": [
+      "Durante, Anna Christine",
+      "Lapitan, Pamela",
+      "Megill, David",
+      "Rao, Lakshman Nagraj"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2019,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "Elsevier BV"
+    }
+   ]
+  },
+  {
+   "kueri": "ketahanan pangan beras Kalimantan Timur",
+   "hasil": [
+    {
+     "doi": "10.70260/nij.v1i2.20",
+     "judul": "ANALISIS KETAHANAN PANGAN BERAS PROVINSI KALIMANTAN TIMUR TAHUN 2023-2032",
+     "penulis": [
+      "Ramadan, Laode Muh Asdiq Hamsin",
+      "Alim, Nurmaranti",
+      "Tahrir, Muhammad"
+     ],
+     "jurnal": "Nusantara Innovation Journal",
+     "issn": [
+      "3032-5668"
+     ],
+     "tahun": 2023,
+     "volume": "1",
+     "nomor": "2",
+     "halaman": "34-46",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Badan Pengembangan Sumber Daya Manusia (BPSDM) Provinsi Kalimantan Timur",
+     "openalex_sumber": {
+      "display_name": "Nusantara Innovation Journal",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Program Pascasarjana IAI Ibrahimy Situbondo Jawa Timur",
+      "type": "journal",
+      "issn": [
+       "3032-5668"
+      ]
+     }
+    },
+    {
+     "doi": "10.37304/jispar.v9i1.1129",
+     "judul": "IMPLEMENTASI PROGRAM KETAHANAN PANGAN DINAS KETAHANAN PANGAN KABUPATEN KOTAWARINGIN TIMUR",
+     "penulis": [
+      "Natalia Vera"
+     ],
+     "jurnal": "Journal Ilmu Sosial, Politik dan Pemerintahan",
+     "issn": [
+      "2684-9119",
+      "2089-6123"
+     ],
+     "tahun": 2021,
+     "volume": "9",
+     "nomor": "1",
+     "halaman": null,
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Faculty of Teacher Training and Education, Universitas Palangka Raya",
+     "openalex_sumber": {
+      "display_name": "Journal Ilmu Sosial Politik dan Pemerintahan",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "University of Palangka Raya",
+      "type": "journal",
+      "issn": [
+       "2089-6123",
+       "2684-9119"
+      ]
+     }
+    },
+    {
+     "doi": "10.13057/psnmbi/m010827",
+     "judul": "Diversifikasi produk olahan nanas untuk mendukung ketahanan pangan di Kalimantan Timur",
+     "penulis": [
+      "RIZAL, MUHAMAD"
+     ],
+     "jurnal": "Prosiding Seminar Nasional Masyarakat Biodiversitas Indonesia",
+     "issn": [
+      "2407-8050"
+     ],
+     "tahun": 2015,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "proceedings-article",
+     "penerbit": "Masyarakat Biodiversitas Indonesia",
+     "openalex_sumber": {
+      "display_name": "Prosiding Seminar Nasional Masyarakat Biodiversitas Indonesia",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "MBI & UNS Solo",
+      "type": "conference",
+      "issn": [
+       "2407-8050"
+      ]
+     }
+    },
+    {
+     "doi": "10.25104/warlit.v26i9.929",
+     "judul": "Efektifitas Mata Rantai Pendistribusian Pangan Sebagai Upaya Ketahanan Pangan Di Provinsi Kalimantan Timur",
+     "penulis": [
+      "Sukartiningsih, Sukartiningsih",
+      "Tindangen, Makrina",
+      "Gaffar, Emmilya Umma Aziza"
+     ],
+     "jurnal": "Warta Penelitian Perhubungan",
+     "issn": [
+      "2580-1082",
+      "0852-1824"
+     ],
+     "tahun": 2014,
+     "volume": "26",
+     "nomor": "9",
+     "halaman": "531-540",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Badan Kebijakan Transportasi"
+    },
+    {
+     "doi": "10.37145/jak.v10i1.994",
+     "judul": "Menjaga Ketahanan Pangan melalui Penguatan Tata Niaga Beras Nasional",
+     "penulis": [
+      "Febrianto, Muhammad Chandra",
+      "Kalizha, Salzhabilla",
+      "Budiarjo"
+     ],
+     "jurnal": "Jurnal Analis Kebijakan",
+     "issn": [
+      "2714-5441",
+      "2580-4383"
+     ],
+     "tahun": 2026,
+     "volume": "10",
+     "nomor": "1",
+     "halaman": "97-103",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Pusat Pembinaan Analis Kebijkan, Lembaga Administrasi Negara"
+    }
+   ]
+  },
+  {
+   "kueri": "pemetaan lahan sawah Sentinel-1 Indonesia",
+   "hasil": [
+    {
+     "doi": "10.31227/osf.io/xp2e9",
+     "judul": "KAJIAN PERBANDINGAN CITRA SENTINEL-2B DENGAN LANDSAT 8 OLI UNTUK PEMETAAN LAHAN PADI SAWAH IRIGASI",
+     "penulis": [
+      "Koto, Arthur Gani"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2019,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "Center for Open Science",
+     "openalex_sumber": null
+    },
+    {
+     "doi": "10.21831/gm.v18i1.31140",
+     "judul": "Transformasi indeks vegetasi Citra Sentinel 2 A untuk pemetaan produktivitas lahan sawah Kabupaten Magelang",
+     "penulis": [
+      "Khasanah, Alfiatun Nur",
+      "Octaviani, Dian"
+     ],
+     "jurnal": "Geomedia: Majalah Ilmiah dan Informasi Kegeografian",
+     "issn": [
+      "1412-5285"
+     ],
+     "tahun": 2020,
+     "volume": "18",
+     "nomor": "1",
+     "halaman": null,
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Negeri Yogyakarta",
+     "openalex_sumber": {
+      "display_name": "Geomedia Majalah Ilmiah dan Informasi Kegeografian",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Univerisitas Negeri Yogyakarta",
+      "type": "journal",
+      "issn": [
+       "1412-5285",
+       "2622-0792"
+      ]
+     }
+    },
+    {
+     "doi": "10.58860/jti.v2i2.19",
+     "judul": "Aplikasi Penginderaan Jauh Untuk Pemetaan Lahan Sawah",
+     "penulis": [
+      "Musfiza, Delfha",
+      "Armi, Ilham",
+      "Arini, Dwi",
+      "Fikri, Saiyidinal"
+     ],
+     "jurnal": "Jurnal Teknik Indonesia",
+     "issn": [
+      "2963-2293",
+      "2964-8092"
+     ],
+     "tahun": 2023,
+     "volume": "2",
+     "nomor": "2",
+     "halaman": "112-127",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Publica Scientific Solution",
+     "openalex_sumber": {
+      "display_name": "Jurnal Teknik Indonesia",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": null,
+      "type": "journal",
+      "issn": [
+       "2963-2293",
+       "2964-8092"
+      ]
+     }
+    },
+    {
+     "doi": "10.24895/sng.2018.3-0.993",
+     "judul": "PEMETAAN KERENTANAN LAHAN SAWAH DI KABUPATEN KARAWANG",
+     "penulis": [
+      "Riadi, Bambang"
+     ],
+     "jurnal": "Seminar Nasional Geomatika",
+     "issn": [
+      "2614-7211"
+     ],
+     "tahun": 2019,
+     "volume": "3",
+     "nomor": null,
+     "halaman": "1029",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Geospatial Information Agency of The Republic of Indonesia"
+    },
+    {
+     "doi": "10.21776/ub.jtsl.2020.007.2.22",
+     "judul": "PEMETAAN KUALITAS TANAH PADA LAHAN SAWAH DI KECAMATAN TUREN KABUPATEN MALANG",
+     "penulis": [
+      "Agustina, Christanti",
+      "Rayes, Mochtar Lutfi",
+      "Rosidha, Evi"
+     ],
+     "jurnal": "Jurnal Tanah dan Sumberdaya Lahan",
+     "issn": [
+      "2549-9793"
+     ],
+     "tahun": 2020,
+     "volume": "7",
+     "nomor": "2",
+     "halaman": "367-373",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Brawijaya University"
+    }
+   ]
+  },
+  {
+   "kueri": "fase pertumbuhan padi Sentinel-1 backscatter VH",
+   "hasil": [
+    {
+     "doi": "10.14710/elipsoida.2021.10729",
+     "judul": "IDENTIFIKASI FASE PERTUMBUHAN PADI MENGGUNAKAN CITRA SAR (SYNTHETIC APERTURE RADAR) SENTINEL-1",
+     "penulis": [
+      "Suspidayanti, Leni",
+      "Rokhmana, Catur Aries"
+     ],
+     "jurnal": "Elipsoida : Jurnal Geodesi dan Geomatika",
+     "issn": [
+      "2621-9883",
+      "2621-8062"
+     ],
+     "tahun": 2021,
+     "volume": "4",
+     "nomor": "01",
+     "halaman": "9-15",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Institute of Research and Community Services Diponegoro University (LPPM UNDIP)",
+     "openalex_sumber": {
+      "display_name": "Elipsoida Jurnal Geodesi dan Geomatika",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Diponegoro University",
+      "type": "journal",
+      "issn": [
+       "2621-9883",
+       "2621-8062"
+      ]
+     }
+    },
+    {
+     "doi": "10.23960/jabe.v4i4.12214",
+     "judul": "Analisis Fase Pertumbuhan dan Kesehatan Tanaman Padi di Kabupaten Tulang Bawang Barat Berbasis Interpretasi Citra Sentinel - 2A",
+     "penulis": [
+      "Harahap, Rahmat Sobirin",
+      "Ridwan, Ridwan",
+      "Wibowo, Sasongko Aji",
+      "Asmara, Sandi"
+     ],
+     "jurnal": "Jurnal Agricultural Biosystem Engineering",
+     "issn": [
+      "2830-4403"
+     ],
+     "tahun": 2025,
+     "volume": "4",
+     "nomor": "4",
+     "halaman": "386-392",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Lembaga Penelitian dan Pengabdian kepada Masyarakat Universitas Lampung",
+     "openalex_sumber": {
+      "display_name": "Jurnal Agricultural Biosystem Engineering",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Teknologi Hasil Pertanian, Fakultas Pertanian, Universitas Lampung",
+      "type": "journal",
+      "issn": [
+       "2830-4403"
+      ]
+     }
+    },
+    {
+     "doi": "10.33830/manilkara.v4i2.11164.2026",
+     "judul": "Struktur Komunitas Serangga pada Persawahan Padi (Oryza sativa L.) Berdasarkan Fase Pertumbuhan Tanaman di Desa Tamanbaru, Kota Cilegon, Banten, Indonesia",
+     "penulis": [
+      "Satria, Rega Gumala",
+      "Afra, Hafizh Alza"
+     ],
+     "jurnal": "MANILKARA: Journal of Bioscience",
+     "issn": [
+      "2964-0164"
+     ],
+     "tahun": 2026,
+     "volume": "4",
+     "nomor": "2",
+     "halaman": "93-103",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Terbuka",
+     "openalex_sumber": {
+      "display_name": "MANILKARA Journal of Bioscience",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Universitas Terbuka",
+      "type": "journal",
+      "issn": [
+       "2964-0164"
+      ]
+     }
+    },
+    {
+     "doi": "10.15388/klimatokaita.2020.18",
+     "judul": "Evaluation of River and Lake Ice Cover, Based on SENTINEL-1 Backscatter Values in VV and VH Polarizations",
+     "penulis": [
+      "Uselis, Giedrius"
+     ],
+     "jurnal": "Vilnius University Proceedings",
+     "issn": [
+      "2669-0233"
+     ],
+     "tahun": 2020,
+     "volume": "10",
+     "nomor": null,
+     "halaman": "26",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Vilnius University Press"
+    },
+    {
+     "doi": "10.31317/jaz.v2i1.440",
+     "judul": "PERUBAHAN FASE PERTUMBUHAN PADI SAWAH TADAH HUJAN SAAT EL NINO  DI KABUPATEN GORONTALO",
+     "penulis": [
+      "Muhtar, Ghinia Anastasia",
+      "Purwandhi, Intan"
+     ],
+     "jurnal": "Jurnal Azimut",
+     "issn": [
+      "2656-5226"
+     ],
+     "tahun": 2019,
+     "volume": "2",
+     "nomor": "1",
+     "halaman": "95",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Tamansiswa Padang"
+    }
+   ]
+  },
+  {
+   "kueri": "alih fungsi lahan sawah Kalimantan Timur",
+   "hasil": [
+    {
+     "doi": "10.31850/jgt.v8i1.395",
+     "judul": "ANALISIS USAHA TANI PADI PADA LAHAN ALIH FUNGSI LAHAN KAKAO MENJADI LAHAN SAWAH DI KABUPATEN LUWU TIMUR SULAWESI SELATAN",
+     "penulis": [
+      "Hiola, Sitti Khadijah Yahya"
+     ],
+     "jurnal": "JURNAL GALUNG TROPIKA",
+     "issn": [
+      "2407-6279",
+      "2302-4178"
+     ],
+     "tahun": 2019,
+     "volume": "8",
+     "nomor": "1",
+     "halaman": "9",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Muhammadiyah Parepare",
+     "openalex_sumber": {
+      "display_name": "JURNAL GALUNG TROPIKA",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Muhammadiyah University of Parepare",
+      "type": "journal",
+      "issn": [
+       "2302-4178",
+       "2407-6279"
+      ]
+     }
+    },
+    {
+     "doi": "10.12962/j2716179x.v16i1.8726",
+     "judul": "Strategi Pengendalian Alih Fungsi Lahan Sawah di Provinsi Jawa Timur",
+     "penulis": [
+      "Firmansyah, Fendy",
+      "Yusuf, Mochamad",
+      "Argarini, Tri Okta"
+     ],
+     "jurnal": "Jurnal Penataan Ruang",
+     "issn": [
+      "2716-179X",
+      "1907-4972"
+     ],
+     "tahun": 2021,
+     "volume": "16",
+     "nomor": "1",
+     "halaman": "47",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Lembaga Penelitian dan Pengabdian kepada Masyarakat ITS",
+     "openalex_sumber": {
+      "display_name": "Jurnal Penataan Ruang",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Lembaga Penelitian dan Pengabdian kepada Masyarakat (LP2M)",
+      "type": "journal",
+      "issn": [
+       "1907-4972",
+       "2716-179X"
+      ]
+     }
+    },
+    {
+     "doi": "10.24843/ac.2025.v10.i02.p10",
+     "judul": "Hilangnya Lahan Sawah Dilindungi (LSD) Akibat Alih Fungsi Lahan Di Atas Tanah Hak Milik",
+     "penulis": [
+      "I Gede Putu Putra Wibawa",
+      "I Gusti Ngurah Parikesit Widiatedja"
+     ],
+     "jurnal": "Acta Comitas",
+     "issn": [
+      "2502-7573",
+      "2502-8960"
+     ],
+     "tahun": 2025,
+     "volume": "10",
+     "nomor": "02",
+     "halaman": "366-385",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Udayana",
+     "openalex_sumber": {
+      "display_name": "Acta Comitas",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Udayana University",
+      "type": "journal",
+      "issn": [
+       "2502-8960",
+       "2502-7573"
+      ]
+     }
+    },
+    {
+     "doi": "10.64628/aan.xq75wa9fg",
+     "judul": "Yang luput dari debat capres: alih fungsi lahan sawah potensial ancam produksi pangan",
+     "penulis": [
+      "Fiantis, Dian"
+     ],
+     "jurnal": "",
+     "issn": [],
+     "tahun": 2019,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "posted-content",
+     "penerbit": "The Conversation Media Group Ltd"
+    },
+    {
+     "doi": "10.47687/snppvp.v5i1.1186",
+     "judul": "Kajian Alih Fungsi Lahan Sawah menjadi Lahan Non Sawah dan Lahan Terbangun",
+     "penulis": [
+      "Eva Nuraeni",
+      "Edy Suryadi",
+      "Dwi Rustam Kendarto"
+     ],
+     "jurnal": "Prosiding Seminar Nasional Pembangunan dan Pendidikan Vokasi Pertanian",
+     "issn": [
+      "2774-1982"
+     ],
+     "tahun": 2024,
+     "volume": "5",
+     "nomor": "1",
+     "halaman": "1118-1136",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Politeknik Pembangunan Pertanian Manokwari"
+    }
+   ]
+  },
+  {
+   "kueri": "lubang bekas tambang batubara Kalimantan Timur",
+   "hasil": [
+    {
+     "doi": "10.13057/psnmbi/m020220",
+     "judul": "Pertumbuhan tanaman pulai (Alstonia scholaris) pada lahan bekas tambang batubara di Kalimantan Timur",
+     "penulis": [
+      "MAWAZIN, MAWAZIN"
+     ],
+     "jurnal": "Prosiding Seminar Nasional Masyarakat Biodiversitas Indonesia",
+     "issn": [
+      "2407-8050"
+     ],
+     "tahun": 2016,
+     "volume": null,
+     "nomor": null,
+     "halaman": null,
+     "artikel": null,
+     "tipe": "proceedings-article",
+     "penerbit": "Masyarakat Biodiversitas Indonesia",
+     "openalex_sumber": {
+      "display_name": "Prosiding Seminar Nasional Masyarakat Biodiversitas Indonesia",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "MBI & UNS Solo",
+      "type": "conference",
+      "issn": [
+       "2407-8050"
+      ]
+     }
+    },
+    {
+     "doi": "10.36706/jp.v7i4.1536",
+     "judul": "SIMULASI PENGISIAN LUBANG BEKAS TAMBANG PIT D2 SITE BINUNGAN 01 KALIMANTAN TIMUR",
+     "penulis": [
+      "Wulandari, D.",
+      "Gautama, R. S.",
+      "Kusuma, G. J.",
+      "Badhurahman, A."
+     ],
+     "jurnal": "Jurnal Pertambangan",
+     "issn": [
+      "2549-1008"
+     ],
+     "tahun": 2024,
+     "volume": "7",
+     "nomor": "4",
+     "halaman": "191-197",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Sriwijaya - Pusat Inovasi Pembelajaran Unsri",
+     "openalex_sumber": {
+      "display_name": "Jurnal Pertambangan",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Sriwijaya University",
+      "type": "journal",
+      "issn": [
+       "2549-1008"
+      ]
+     }
+    },
+    {
+     "doi": "10.20886/jphka.2012.9.4.341-350",
+     "judul": "KEADAAN SUKSESI TUMBUHAN PADA KAWASAN BEKAS TAMBANG BATUBARA DI KALIMANTAN TIMUR",
+     "penulis": [
+      "Mukhtar, Abdullah Syarief",
+      "Heriyanto, N.M."
+     ],
+     "jurnal": "Jurnal Penelitian Hutan dan Konservasi Alam",
+     "issn": [
+      "0216-0439",
+      "2540-9689"
+     ],
+     "tahun": 2012,
+     "volume": "9",
+     "nomor": "4",
+     "halaman": "341-350",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Asosiasi Peneliti dan Teknisi Kehutanan dan Lingkungan Hidup Indonesia",
+     "openalex_sumber": {
+      "display_name": "Jurnal Penelitian Hutan dan Konservasi Alam",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": null,
+      "type": "journal",
+      "issn": [
+       "0216-0439",
+       "2540-9689"
+      ]
+     }
+    },
+    {
+     "doi": "10.20527/b.v9i2.3873",
+     "judul": "INVENTARISASI JENIS IKAN PADA LUBANG BEKAS GALIAN TAMBANG BATUBARA DI DESA KAMPUNG BARU",
+     "penulis": [
+      "Hidayaturrahmah, Hidayaturrahmah"
+     ],
+     "jurnal": "BIOSCIENTIAE",
+     "issn": [
+      "2808-1838",
+      "2808-4438"
+     ],
+     "tahun": 2021,
+     "volume": "9",
+     "nomor": "2",
+     "halaman": "48",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Center for Journal Management and Publication, Lambung Mangkurat University"
+    },
+    {
+     "doi": "10.21274/ar-rehla.v5i1.10836",
+     "judul": "POTENSI PENGEMBANGAN PARIWISATA SYARIAH DALAM MENINGKATKAN PEREKONOMIAN MASYARAKAT STUDI KASUS WISATA BEKAS LUBANG TAMBANG DI KALIMANTAN TIMUR",
+     "penulis": [
+      "Hasbi, Muhamad"
+     ],
+     "jurnal": "Journal of Islamic Tourism Halal Food Islamic Traveling and Creative Economy",
+     "issn": [
+      "2776-7434"
+     ],
+     "tahun": 2025,
+     "volume": "5",
+     "nomor": "1",
+     "halaman": "19-36",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Islam Negeri Sayyid Ali Rahmatullah Tulungagung"
+    }
+   ]
+  },
+  {
+   "kueri": "swasembada beras cetak sawah evaluasi",
+   "hasil": [
+    {
+     "doi": "10.25181/jppt.v19i2.1569",
+     "judul": "Evaluasi Pelaksanaan Cetak Sawah Di Provinsi Kalimantan Barat",
+     "penulis": [
+      "Darwis, Valeriana"
+     ],
+     "jurnal": "Jurnal Penelitian Pertanian Terapan",
+     "issn": [
+      "2407-1781",
+      "1410-5020"
+     ],
+     "tahun": 2019,
+     "volume": "19",
+     "nomor": "2",
+     "halaman": "160",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Politeknik Negeri Lampung",
+     "openalex_sumber": {
+      "display_name": "Jurnal Penelitian Pertanian Terapan",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": null,
+      "type": "journal",
+      "issn": [
+       "1410-5020",
+       "2407-1781"
+      ]
+     }
+    },
+    {
+     "doi": "10.55606/sinov.v2i2.88",
+     "judul": "ANALISIS TREND DAN DETERMINAN SWASEMBADA BERAS",
+     "penulis": [
+      "Lendi Ageng Kurnia"
+     ],
+     "jurnal": "Media Informasi Penelitian Kabupaten Semarang",
+     "issn": [
+      "2797-8044",
+      "2656-520X"
+     ],
+     "tahun": 2019,
+     "volume": "1",
+     "nomor": "2",
+     "halaman": "130-141",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Politeknik Pratama Purwokerto",
+     "openalex_sumber": {
+      "display_name": "Media Informasi Penelitian Kabupaten Semarang",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Politeknik Pratama Purwokerto",
+      "type": "journal",
+      "issn": [
+       "2656-520X",
+       "2797-8044"
+      ]
+     }
+    },
+    {
+     "doi": "10.21082/ip.v29n2.2020.p95-110",
+     "judul": "ANALISIS SISTEM DINAMIK UNTUK EVALUASI PENCAPAIAN SWASEMBADA BERAS MELALUI PROGRAM UPAYA KHUSUS",
+     "penulis": [
+      "Somantri, Agus Supriatna",
+      "Luna, Prima",
+      "Arsanti, Idha Widi",
+      "Waryanto, Budi"
+     ],
+     "jurnal": "Informatika Pertanian",
+     "issn": [
+      "2540-9875",
+      "0852-1743"
+     ],
+     "tahun": 2020,
+     "volume": "29",
+     "nomor": "2",
+     "halaman": "95",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Pusat Sosial Ekonomi dan Kebijakan Pertanian",
+     "openalex_sumber": {
+      "display_name": "Informatika Pertanian",
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization_name": "Indonesian Agency for Agricultural Research and Development",
+      "type": "journal",
+      "issn": [
+       "0852-1743",
+       "2540-9875"
+      ]
+     }
+    },
+    {
+     "doi": "10.46730/jiana.v19i3.8005",
+     "judul": "EVALUASI PROGRAM CETAK SAWAH DI KABUPATEN LINGGA PROVINSI KEPULAUAN RIAU",
+     "penulis": [
+      "Hasril, Ardian",
+      "Muhammad, Adji Suradji",
+      "Prastya, Imam Yudhi"
+     ],
+     "jurnal": "JIANA ( Jurnal Ilmu Administrasi Negara )",
+     "issn": [
+      "2714-5581",
+      "1411-948X"
+     ],
+     "tahun": 2021,
+     "volume": "19",
+     "nomor": "3",
+     "halaman": "29",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Fakultas Ilmu Sosial dan Ilmu Politik Universitas Riau"
+    },
+    {
+     "doi": "10.56630/tolis.v6i2.773",
+     "judul": "Analisis Faktor-Faktor Penentu Tercapainya Swasembada Beras  Di Indonesia Menggunakan Sistem Dinamik",
+     "penulis": [
+      "Syahroni"
+     ],
+     "jurnal": "Tolis Ilmiah : Jurnal Penelitian",
+     "issn": [
+      "2716-1323",
+      "2656-4254"
+     ],
+     "tahun": 2024,
+     "volume": "6",
+     "nomor": "2",
+     "halaman": "112-117",
+     "artikel": null,
+     "tipe": "journal-article",
+     "penerbit": "Universitas Madako Tolitoli"
+    }
+   ]
+  }
+ ]
+}
