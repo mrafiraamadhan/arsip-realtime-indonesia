@@ -1,0 +1,107 @@
+{
+ "sumber_batas": "COD-AB Indonesia (BPS) via HDX, idn_admin3.shp",
+ "bb": [
+  115.462,
+  -2.405,
+  117.628,
+  1.531
+ ],
+ "luas_km2_kira": {
+  "Paser": 10623.0,
+  "Kutai Kartanegara": 25214.0,
+  "Penajam Paser Utara": 3233.0
+ },
+ "lintasan": [
+  {
+   "arah": "descending",
+   "orbit": 105,
+   "n_tanggal": 84,
+   "pertama": "2024-01-05",
+   "terakhir": "2026-12-03",
+   "tanggal_per_tahun": {
+    "2024": 26,
+    "2025": 30,
+    "2026": 28
+   },
+   "platform": {
+    "sentinel-1d": 52,
+    "sentinel-1a": 252,
+    "SENTINEL-1A": 100
+   },
+   "tutup_persen": {
+    "Paser": 100.0,
+    "Kutai Kartanegara": 79.8,
+    "Penajam Paser Utara": 99.7
+   },
+   "jam_utc": [
+    "21:58",
+    "21:59",
+    "22:00"
+   ]
+  },
+  {
+   "arah": "descending",
+   "orbit": 32,
+   "n_tanggal": 77,
+   "pertama": "2024-01-12",
+   "terakhir": "2026-12-10",
+   "tanggal_per_tahun": {
+    "2024": 24,
+    "2025": 26,
+    "2026": 27
+   },
+   "platform": {
+    "sentinel-1d": 50,
+    "sentinel-1a": 160,
+    "SENTINEL-1A": 71
+   },
+   "tutup_persen": {
+    "Paser": 6.9,
+    "Kutai Kartanegara": 38.4,
+    "Penajam Paser Utara": 49.5
+   },
+   "jam_utc": [
+    "21:49",
+    "21:50",
+    "21:51",
+    "21:52"
+   ]
+  },
+  {
+   "arah": "ascending",
+   "orbit": 10,
+   "n_tanggal": 60,
+   "pertama": "2024-01-23",
+   "terakhir": "2026-08-23",
+   "tanggal_per_tahun": {
+    "2024": 21,
+    "2025": 26,
+    "2026": 13
+   },
+   "platform": {
+    "sentinel-1d": 2,
+    "sentinel-1a": 80,
+    "SENTINEL-1A": 37
+   },
+   "tutup_persen": {
+    "Paser": 0.0,
+    "Kutai Kartanegara": 0.0,
+    "Penajam Paser Utara": 0.0
+   },
+   "jam_utc": [
+    "10:26",
+    "10:27"
+   ]
+  }
+ ],
+ "rtc": {
+  "n_item": 345,
+  "pertama": "2025-06-04",
+  "terakhir": "2026-12-10"
+ },
+ "jumlah_kecamatan": {
+  "Paser": 10,
+  "Kutai Kartanegara": 18,
+  "Penajam Paser Utara": 4
+ }
+}
