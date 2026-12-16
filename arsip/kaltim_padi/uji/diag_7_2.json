@@ -1,0 +1,66 @@
+{
+ "blok": "7_2",
+ "orbit": "('descending', 105)",
+ "n_tanggal": 91,
+ "n_piksel": 854959,
+ "amp_ge": {
+  "3": 409592,
+  "4": 163865,
+  "5": 107350,
+  "6": 77967,
+  "7": 52945,
+  "8": 32726
+ },
+ "p5_persentil_amp6": [
+  -33.5,
+  -31.41,
+  -26.58,
+  -21.97,
+  -20.07
+ ],
+ "p95_persentil_amp6": [
+  -25.94,
+  -21.88,
+  -17.91,
+  -13.82,
+  -13.09
+ ],
+ "varian": {
+  "asli": {
+   "piksel_bertanam": 33031,
+   "tanam_2025": 29633,
+   "piksel_tanam_2025": 19573
+  },
+  "rendah-18": {
+   "piksel_bertanam": 39986,
+   "tanam_2025": 30870,
+   "piksel_tanam_2025": 20537
+  },
+  "rendah-17": {
+   "piksel_bertanam": 42117,
+   "tanam_2025": 31157,
+   "piksel_tanam_2025": 20798
+  },
+  "naik4": {
+   "piksel_bertanam": 36068,
+   "tanam_2025": 31285,
+   "piksel_tanam_2025": 20821
+  },
+  "puncak-19.5": {
+   "piksel_bertanam": 33221,
+   "tanam_2025": 29776,
+   "piksel_tanam_2025": 19668
+  },
+  "genang90": {
+   "piksel_bertanam": 36206,
+   "tanam_2025": 34304,
+   "piksel_tanam_2025": 21828
+  },
+  "longgar": {
+   "piksel_bertanam": 58361,
+   "tanam_2025": 41491,
+   "piksel_tanam_2025": 26855
+  }
+ },
+ "ha_per_piksel": 0.1969
+}
