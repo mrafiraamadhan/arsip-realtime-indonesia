@@ -49,7 +49,7 @@ MULAI = EPOCH.isoformat()
 
 # Aturan siklus padi (dB, hari). Dipilih dari literatur pemetaan padi Sentinel-1 (VH turun saat
 # tergenang, lalu naik 6-10 dB menuju puncak vegetatif dalam 50-90 hari) dan diuji pada DIY.
-RENDAH = -19.5       # VH titik tanam (tergenang/olah tanah) harus <= ini
+RENDAH = -19.0       # VH titik tanam (tergenang/olah tanah) harus <= ini
 NAIK = 5.0           # kenaikan minimum dari titik tanam ke puncak
 PUNCAK_MIN = -18.5   # puncak vegetatif harus >= ini (bukan air/rumput tipis)
 JEDA_PUNCAK = (35, 110)  # puncak dicari 35-110 hari setelah titik tanam
@@ -58,6 +58,12 @@ PISAH = 70           # dua titik tanam minimal berjarak 70 hari
 AIR_FRAKSI = 0.45    # piksel yang >= 45% tanggal di bawah -20 dB dianggap genangan permanen
 UMUR_PANEN = 100     # perkiraan panen = titik tanam + 100 hari (sawah pindah tanam, varietas ~115 hari)
 KMAKS = 12           # maksimum titik tanam disimpan per piksel
+# Pembeda dari banjir sesaat di vegetasi tinggi (dataran banjir Mahakam, sepanjang Belayan):
+VEG_MED = -15.0      # piksel bermedian VH di atas ini = bervegetasi tinggi (hutan/semak/kebun)
+PULIH_MAKS = 0.60    # ... dan bila 8-28 hari setelah titik tanam sudah pulih > 60% menuju puncak -> bukan sawah
+SAWAH_MED = -16.0    # pada tanggal banjir, hanya piksel bermedian <= ini (khas sawah) yang boleh dihitung tanam
+BANJIR_DROP = 5.0    # tanggal banjir: banyak piksel vegetasi stabil turun >= 5 dB di bawah mediannya
+BANJIR_FRAK = 0.01   # ... minimal 1% piksel vegetasi dan >= 4x fraksi biasa
 
 
 def gx(lon):
@@ -267,7 +273,7 @@ def median3(v):
     return np.where(np.isfinite(v), m, np.nan)
 
 
-def deteksi(v, hari):
+def deteksi(v, hari, banjir=None):
     """v: T x N (dB), hari: T (hari sejak EPOCH). Kembalikan (tanam: N x KMAKS hari atau -1, info).
     Titik tanam dibaca dari nilai mentah (genangan singkat 1 tanggal tidak hilang),
     puncak vegetatif dari nilai yang dihaluskan median 3 titik (redam bintik)."""
@@ -280,6 +286,10 @@ def deteksi(v, hari):
     k = np.zeros(N, "int16")
     akhir = np.full(N, -10_000)
     bisa = (frak_air < AIR_FRAKSI) & (nval >= 0.5 * T)
+    with np.errstate(all="ignore"):
+        medp = np.nanmedian(v, 0)
+    if banjir is None:
+        banjir = np.zeros(T, bool)
     for i in range(1, T - 1):
         vi = v[i]
         kand = bisa & np.isfinite(vi) & (vi <= RENDAH) & (hari[i] - akhir >= PISAH)
@@ -317,6 +327,16 @@ def deteksi(v, hari):
             with np.errstate(all="ignore"):
                 tengah = np.nanmean(v[jm], 0)
             kand &= ~(np.isfinite(tengah) & (tengah < vi - 0.5))
+        # pemulihan: vegetasi tinggi yang pulih cepat = banjir sesaat, bukan padi tumbuh
+        jw = np.flatnonzero((hari - hari[i] >= 8) & (hari - hari[i] <= 28))
+        if len(jw):
+            with np.errstate(all="ignore"):
+                rr = np.nanmean(v[jw], 0)
+                pulih = (rr - vi) / np.maximum(pk - vi, 0.5)
+            kand &= ~((medp > VEG_MED) & np.isfinite(pulih) & (pulih > PULIH_MAKS))
+        # tanggal banjir (+-1 tanggal): hanya piksel bermedian khas sawah
+        if banjir[max(0, i - 1):i + 2].any():
+            kand &= medp <= SAWAH_MED
         idx = np.flatnonzero(kand & (k < KMAKS))
         tanam[idx, k[idx]] = hari[i]
         k[idx] += 1
@@ -326,6 +346,23 @@ def deteksi(v, hari):
         mn_akhir = np.nanmin(v[tlast], 0)
     basah_baru = bisa & np.isfinite(mn_akhir) & (mn_akhir <= RENDAH) & (hari[-1] - akhir > PISAH)
     return tanam, {"frak_air": frak_air, "nval": nval, "basah_baru": basah_baru}
+
+
+def tanggal_banjir(v, tgl):
+    """Tanggal ketika banyak piksel vegetasi stabil (median >= -14,5 dB) anjlok >= 5 dB serentak."""
+    with np.errstate(all="ignore"):
+        med = np.nanmedian(v, 0)
+    stab = np.flatnonzero(med >= -14.5)
+    if len(stab) < 1000:
+        return np.zeros(len(tgl), bool), []
+    stab = stab[:: max(1, len(stab) // 200_000)]
+    with np.errstate(all="ignore"):
+        F = np.array([np.nanmean(np.where(np.isfinite(v[t, stab]), v[t, stab] <= med[stab] - BANJIR_DROP, np.nan))
+                      for t in range(len(tgl))])
+    F = np.nan_to_num(F)
+    dasar = np.median(F)
+    b = F >= max(BANJIR_FRAK, 4 * dasar)
+    return b, [(tgl[t], round(float(F[t]), 4)) for t in np.flatnonzero(b)]
 
 
 def proses_blok(bid):
@@ -365,11 +402,13 @@ def proses_blok(bid):
         hari = np.array([(date.fromisoformat(t) - EPOCH).days for t in tgl])
         v = VH.reshape(len(tgl), -1)[:, sel].astype("float32")
         del VH
+        banjir, daftar_banjir = tanggal_banjir(v, tgl)
+        print(f"  tanggal banjir terdeteksi: {daftar_banjir}", flush=True)
         tanam = np.full((len(sel), KMAKS), -1, "int16"); air = np.zeros(len(sel), "float32")
         nval = np.zeros(len(sel), "int16"); basah = np.zeros(len(sel), bool)
         for a in range(0, len(sel), 200_000):
             b = min(len(sel), a + 200_000)
-            tn, info = deteksi(v[:, a:b], hari)
+            tn, info = deteksi(v[:, a:b], hari, banjir)
             tanam[a:b] = tn; air[a:b] = np.nan_to_num(info["frak_air"], nan=1)
             nval[a:b] = info["nval"]; basah[a:b] = info["basah_baru"]
         del v
@@ -379,7 +418,7 @@ def proses_blok(bid):
             hasil[nama] = arr if nama not in hasil else np.where(lebih[:, None] if arr.ndim == 2 else lebih, arr, hasil[nama])
         hasil["orbit"] = np.where(lebih, len(dipakai) + 1, hasil.get("orbit", np.zeros(len(sel), "int8"))).astype("int8")
         dipakai.append({"orbit": f"{k[0]}-{k[1]}", "tanggal_awal": tgl[0], "tanggal_akhir": tgl[-1],
-                        "n_tanggal": len(tgl), "tutup": round(tutup, 3)})
+                        "n_tanggal": len(tgl), "tutup": round(tutup, 3), "banjir": daftar_banjir})
         print(f"  deteksi selesai {time.time()-t0:.0f} dtk; piksel bertanam >=1: {int((tanam[:, 0] >= 0).sum())}", flush=True)
     if not dipakai:
         print("  tidak ada orbit yang memadai", flush=True)
@@ -484,10 +523,13 @@ def gabung():
             dst.update_tags(keterangan=tag, sumber="Copernicus Sentinel-1 GRD (ESA) via Microsoft Planetary Computer")
     json.dump({"blok": meta_blok, "aturan": {"RENDAH": RENDAH, "NAIK": NAIK, "PUNCAK_MIN": PUNCAK_MIN,
                                              "JEDA_PUNCAK": JEDA_PUNCAK, "GENANG_MAKS": GENANG_MAKS, "PISAH": PISAH,
-                                             "AIR_FRAKSI": AIR_FRAKSI, "UMUR_PANEN": UMUR_PANEN, "RES": RES},
+                                             "AIR_FRAKSI": AIR_FRAKSI, "UMUR_PANEN": UMUR_PANEN, "RES": RES,
+                                             "VEG_MED": VEG_MED, "PULIH_MAKS": PULIH_MAKS, "SAWAH_MED": SAWAH_MED,
+                                             "BANJIR_DROP": BANJIR_DROP, "BANJIR_FRAK": BANJIR_FRAK},
                "dibuat": datetime.now(timezone.utc).isoformat()},
               open(f"{KELUAR}/meta_run.json", "w"), indent=1)
     print("gabung selesai:", len(meta_blok), "blok", flush=True)
+    print(open(f"{KELUAR}/kabupaten_tahunan.csv").read(), flush=True)
     for k in ("aktif_2024", "aktif_2025", "aktif_2026", "baru_2026_vs_2024", "berhenti_2026_vs_2024"):
         per = defaultdict(float)
         for z in range(1, nz):
