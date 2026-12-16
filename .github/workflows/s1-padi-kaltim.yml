@@ -1,0 +1,81 @@
+name: Musim tanam padi Kukar-Paser-PPU dari Sentinel-1 (manual)
+
+# Diolah per blok 0,5 derajat secara paralel, lalu digabung menjadi tabel kecamatan & peta.
+# Jalankan manual: kosongkan "blok" untuk semua blok, atau isi daftar blok (mis. 4_4,4_3) untuk uji.
+on:
+  workflow_dispatch:
+    inputs:
+      blok:
+        description: "Daftar blok dipisah koma (kosong = semua blok dari rencana)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: s1-padi-kaltim
+  cancel-in-progress: false
+
+jobs:
+  rencana:
+    runs-on: ubuntu-24.04
+    outputs:
+      blok: ${{ steps.r.outputs.blok }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy shapely rasterio
+      - id: r
+        run: |
+          if [ -n "${{ github.event.inputs.blok }}" ]; then
+            echo "blok=$(python -c "import json,sys; print(json.dumps([b.strip() for b in sys.argv[1].split(',') if b.strip()]))" '${{ github.event.inputs.blok }}')" >> "$GITHUB_OUTPUT"
+          else
+            echo "blok=$(python src/s1_padi_kaltim.py rencana)" >> "$GITHUB_OUTPUT"
+          fi
+
+  blok:
+    needs: rencana
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        blok: ${{ fromJSON(needs.rencana.outputs.blok) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q pystac-client planetary-computer rasterio numpy shapely requests
+      - run: python src/s1_padi_kaltim.py blok --id ${{ matrix.blok }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blok-${{ matrix.blok }}
+          path: hasil/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  gabung:
+    needs: blok
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy shapely rasterio
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blok-*
+          path: hasil/
+          merge-multiple: true
+      - run: ls -la hasil/ && python src/s1_padi_kaltim.py gabung
+      - name: Simpan
+        run: bash tools/simpan.sh "s1-padi-kaltim"
