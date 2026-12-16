@@ -110,8 +110,8 @@ def kecamatan():
     fig, ax = plt.subplots(figsize=(6.3, 4.4))
     y = np.arange(len(r)); h = 0.27
     for j, (th, col) in enumerate([(2024, GREY), (2025, TEAL), (2026, NAVY)]):
-        ax.barh(y + (j - 1) * h, r[f"aktif_{th}"], height=h, color=col, label=str(th))
-    ax.set_yticks(y); ax.set_yticklabels([f"{a} ({b[:5]})" for a, b in zip(r.kecamatan, r.kabupaten)])
+        ax.barh(y + (1 - j) * h, r[f"aktif_{th}"], height=h, color=col, label=str(th))
+    ax.set_yticks(y); ax.set_yticklabels([f"{a} ({ {'Kutai Kartanegara': 'Kukar', 'Paser': 'Paser', 'Penajam Paser Utara': 'PPU'}[b]})" for a, b in zip(r.kecamatan, r.kabupaten)])
     ax.set_xlabel("Sawah aktif (ha, tanam Jan-Okt)"); ax.legend(frameon=False)
     fig.tight_layout(); fig.savefig(f"{G}/g4_kecamatan.png", dpi=300); plt.close(fig)
 
