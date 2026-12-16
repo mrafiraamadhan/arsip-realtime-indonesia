@@ -194,12 +194,18 @@ def baca(it, bb, grid, pol="vh"):
 
 
 def cari_item(bb):
-    import planetary_computer as pc
     from pystac_client import Client
-    cat = Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
-    items = list(cat.search(collections=["sentinel-1-grd"], bbox=list(bb), datetime=f"{MULAI}/..",
-                            max_items=3000).items())
-    return items
+    for i in range(6):
+        try:
+            cat = Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
+            return list(cat.search(collections=["sentinel-1-grd"], bbox=list(bb), datetime=f"{MULAI}/..",
+                                   max_items=3000).items())
+        except Exception as e:
+            if i == 5:
+                raise
+            tunggu = 30 * (i + 1)
+            print(f"  STAC gagal ({type(e).__name__}); coba lagi dalam {tunggu} dtk", flush=True)
+            time.sleep(tunggu)
 
 
 def pilih_orbit(items, bb):
