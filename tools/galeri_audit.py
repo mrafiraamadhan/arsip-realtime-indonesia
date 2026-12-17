@@ -121,22 +121,31 @@ def potongan_s2(bb, titik):
                 return d, it, -1.0
 
         with ThreadPoolExecutor(16) as ex:
-            cerah = [(d, it, f) for d, it, f in ex.map(cek, kand) if f >= 0.9]
-        pilih = []
-        if cerah:
-            pilih.append(cerah[-1])                       # tanggal cerah terbaru
-            while len(pilih) < NCHIP and len(pilih) < len(cerah):
-                hari = lambda d: date.fromisoformat(d).toordinal()
-                sisa = [x for x in cerah if x not in pilih]
-                pilih.append(max(sisa, key=lambda x: min(abs(hari(x[0]) - hari(p[0])) for p in pilih)))
-        pilih.sort(key=lambda x: x[0])
-        rgb, tgl = [], []
-        for d, it, f in pilih:
+            cerah = [(d, it, f) for d, it, f in ex.map(cek, kand) if f >= 0.95]
+
+        def baca_rgb(it):
             off = 1000 if str(it.properties.get("s2:processing_baseline", "05.00")) >= "04.00" else 0
             pita = [_baca(it.assets[b].href, lon, lat, NPX).astype("float32") for b in ("B04", "B03", "B02")]
-            ref = np.clip((np.stack(pita, -1) - off) / 10000.0, 0, 1)
-            rgb.append((np.clip(ref / 0.18, 0, 1) ** (1 / 1.4) * 255).astype("uint8"))
-            tgl.append(d)
+            return np.clip((np.stack(pita, -1) - off) / 10000.0, 0, 1)
+
+        # pilih tanggal yang saling berjauhan (mulai dari yang terbaru); tolak potongan berkabut/berawan tipis
+        # yang lolos SCL: reflektan biru (B02) median > 0,10 atau > 10% piksel biru > 0,15
+        hari = lambda d: date.fromisoformat(d).toordinal()
+        pilih, sisa = [], list(cerah)
+        while sisa and len(pilih) < NCHIP:
+            x = sisa[-1] if not pilih else max(sisa, key=lambda y: min(abs(hari(y[0]) - hari(p[0])) for p in pilih))
+            sisa.remove(x)
+            try:
+                ref = baca_rgb(x[1])
+            except Exception:
+                continue
+            biru = ref[..., 2]
+            if np.median(biru) > 0.10 or (biru > 0.15).mean() > 0.10:
+                continue
+            pilih.append((x[0], ref))
+        pilih.sort(key=lambda x: x[0])
+        rgb = [(np.clip(ref / 0.18, 0, 1) ** (1 / 1.4) * 255).astype("uint8") for _, ref in pilih]
+        tgl = [d for d, _ in pilih]
         keluar[t["id"]] = (np.array(rgb, "uint8") if rgb else np.zeros((0, NPX, NPX, 3), "uint8"), tgl, len(cerah))
         print(f"  {t['id']}: {len(kand)} tanggal, {len(cerah)} cerah, dipakai {tgl}", flush=True)
     return keluar
