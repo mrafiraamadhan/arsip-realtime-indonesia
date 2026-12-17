@@ -41,10 +41,13 @@ def mosaik(cat, koleksi, aset, bb, transform, n, resampling):
     for it in items:
         for coba in range(3):
             try:
-                with rasterio.open(it.assets[aset].href) as src, \
-                        WarpedVRT(src, crs="EPSG:4326", transform=transform, width=n, height=n,
-                                  resampling=resampling) as vrt:
-                    a = vrt.read(1, masked=True)
+                with rasterio.open(it.assets[aset].href) as src:
+                    # DEM tidak punya nilai nodata: tanpa nilai pengisi, area di luar tile terbaca 0 dan
+                    # menimpa tile sebelumnya
+                    kw = {"nodata": -32767.0} if src.dtypes[0].startswith("float") else {}
+                    with WarpedVRT(src, crs="EPSG:4326", transform=transform, width=n, height=n,
+                                   resampling=resampling, **kw) as vrt:
+                        a = vrt.read(1, masked=True)
                 isi = ~np.ma.getmaskarray(a)
                 out[isi] = a.data[isi]
                 break
