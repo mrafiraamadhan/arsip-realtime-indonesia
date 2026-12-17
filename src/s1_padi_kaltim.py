@@ -474,10 +474,20 @@ def proses_blok(bid):
     pantau = np.bincount(zsel, weights=ha * (terbaik["nval"] >= 40), minlength=nz)
     pantau_wc40 = np.bincount(zsel, weights=ha * ((terbaik["nval"] >= 40) & (wcs == 40)), minlength=nz)
     ev = (hasil["tanam"][:, 0] >= 0) | hasil["basah_baru"]
+    # audit omisi: luas piksel terpantau tanpa deteksi per zona x kelas WorldCover, dan sampel acak 1%
+    # dari piksel tanpa deteksi di kelas pertanian, semak, rumput, dan rawa herba (seed tetap per blok)
+    tak = (terbaik["nval"] >= 40) & ~ev
+    tak_luas = np.bincount(zsel.astype("int64") * 256 + wcs, weights=ha * tak, minlength=nz * 256).reshape(nz, 256)
+    rng = np.random.default_rng(20261217 + 100 * r + c)
+    kand = np.flatnonzero(tak & np.isin(wcs, [20, 30, 40, 90]))
+    pilih = kand[rng.random(len(kand)) < 0.01]
     np.savez_compressed(f"{HASIL}/ringkas_{bid}.npz", bid=bid, bb=np.array(bb), sel=sel[ev].astype("int32"),
                         zona=zsel[ev].astype("int16"), tanam=hasil["tanam"][ev], basah_baru=hasil["basah_baru"][ev],
                         medp=hasil["medp"][ev].astype("float16"), p90=hasil["p90"][ev].astype("float16"), wc=wcs[ev].astype("uint8"),
                         orbit=hasil["orbit"][ev], pantau=pantau, pantau_wc40=pantau_wc40,
+                        tak_luas=tak_luas.astype("float32"), tak_sel=sel[pilih].astype("int32"),
+                        tak_zona=zsel[pilih].astype("int16"), tak_wc=wcs[pilih].astype("uint8"),
+                        tak_medp=hasil["medp"][pilih].astype("float16"), tak_air=hasil["frak_air"][pilih].astype("float16"),
                         meta=json.dumps({"orbit": dipakai, "epoch": MULAI, "worldcover": wc is not None,
                                          "dibuat": datetime.now(timezone.utc).isoformat()}))
     np.savez_compressed(f"{HASIL}/blok_{bid}.npz", bid=bid, bb=np.array(bb), sel=sel.astype("int32"),
