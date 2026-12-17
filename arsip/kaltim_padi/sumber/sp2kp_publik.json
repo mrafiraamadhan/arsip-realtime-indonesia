@@ -1,0 +1,1375 @@
+{
+ "konteks": [
+  {
+   "chunk": "T0RYAQZe.js",
+   "teks": "import{m as s,p as n,s as o}from\"./8gZR2n-_.js\";const t=\"https://api-sp2kp.kemendag.go.id/report/api\",c=s(\"harga_rata_rata\",{actions:{async fetchData(a){const r=o(a);try{return await n.get(`${t}/average-price?${r}`)}catch(e){console.error(\"Terjadi kesalahan:\",e)}},async fetchDataPublic(a){const r=o(a);try{return await n.get(`${t}/average-price-public?${r}`)}catch(e){console.error(\"Terjadi kesalahan:\",e)}},async komoditasPublic(a){const r=o(a);try{return await n.get(`${t}/average-price-komoditas-public?${r}`)}catch(e){console.error(\"Terjadi kesalahan:\",e)}},async perbandinganHarga(a){try{return await n.post(`${t}/average-price/generate-perbandingan-harga`,a,{headers:{\"Content-Type\":\"multipart/form-data\"}})}catch(r){console.error(\"Terjadi kesalahan:\",r)}},async generatePerbandin"
+  },
+  {
+   "chunk": "T0RYAQZe.js",
+   "teks": "import{m as s,p as n,s as o}from\"./8gZR2n-_.js\";const t=\"https://api-sp2kp.kemendag.go.id/report/api\",c=s(\"harga_rata_rata\",{actions:{async fetchData(a){const r=o(a);try{return await n.get(`${t}/average-price?${r}`)}catch(e){console.error(\"Terjadi kesalahan:\",e)}},async fetchDataPublic(a){const r=o(a);try{return await n.get(`${t}/average-price-public?${r}`)}catch(e){console.error(\"Terjadi kesalahan:\",e)}},async komoditasPublic(a){const r=o(a);try{return await n.get(`${t}/average-price-komoditas-public?${r}`)}catch(e){console.error(\"Terjadi kesalahan:\",e)}},async perbandinganHarga(a){try{return await n.post(`${t}/average-price/generate-perbandingan-harga`,a,{headers:{\"Content-Type\":\"multipart/form-data\"}})}catch(r){console.error(\"Terjadi kesalahan:\",r)}},async generatePerbandinganHarga(a){try{return await n.post(`${t}/average-price/generate-perbandingan-harga`,a,{headers:{\"Content-Type\":\"multipart/form-data\"}})}catch(r"
+  }
+ ],
+ "uji": [
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {},
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "11",
+    "nama_provinsi": "Aceh",
+    "kode_kab_kota": "1171",
+    "nama_kab_kota": "Kota Banda Aceh",
+    "komoditas_id": 27,
+    "level": 2,
+    "harga": 115000,
+    "harga_provinsi": 115000,
+    "harga_nasional": 115000
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Banda Aceh"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Besi",
+    "Kayu",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 5807997,
+    "summary": null,
+    "meta": {
+     "last_page": 580800,
+     "page": 1,
+     "total": 5807997
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "komoditas_id": 27,
+    "level": 2,
+    "harga": 74766.66666666667,
+    "harga_provinsi": 74767,
+    "harga_nasional": 74767
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 154574,
+    "summary": null,
+    "meta": {
+     "last_page": 15458,
+     "page": 1,
+     "total": 154574
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "komoditas_id": 1,
+    "level": 2,
+    "harga": 14777.776666666667,
+    "harga_provinsi": 14778,
+    "harga_nasional": 14778
+   },
+   "tanggal": [
+    "2025-03-17"
+   ],
+   "wilayah": [
+    "Kab. Berau"
+   ],
+   "komoditas": [
+    "Beras",
+    "Daging Ayam",
+    "Daging Ruminansia",
+    "Gula",
+    "Minyak Sawit"
+   ],
+   "meta": {
+    "totalCount": 223,
+    "summary": null,
+    "meta": {
+     "last_page": 23,
+     "page": 1,
+     "total": 223
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "komoditas_id": 1
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "komoditas_id": 1,
+    "level": 2,
+    "harga": 14777.776666666667,
+    "harga_provinsi": 14778,
+    "harga_nasional": 14778
+   },
+   "tanggal": [
+    "2025-03-17"
+   ],
+   "wilayah": [
+    "Kab. Berau"
+   ],
+   "komoditas": [
+    "Beras",
+    "Daging Ayam",
+    "Daging Ruminansia",
+    "Gula",
+    "Minyak Sawit"
+   ],
+   "meta": {
+    "totalCount": 223,
+    "summary": null,
+    "meta": {
+     "last_page": 23,
+     "page": 1,
+     "total": 223
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "komoditas_id": 27,
+    "level": 2,
+    "harga": 74766.66666666667,
+    "harga_provinsi": 74767,
+    "harga_nasional": 74767
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 154574,
+    "summary": null,
+    "meta": {
+     "last_page": 15458,
+     "page": 1,
+     "total": 154574
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "tanggal_awal": "2025-03-01",
+    "tanggal_akhir": "2025-03-31",
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "komoditas_id": 27,
+    "level": 2,
+    "harga": 74766.66666666667,
+    "harga_provinsi": 74767,
+    "harga_nasional": 74767
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 154574,
+    "summary": null,
+    "meta": {
+     "last_page": 15458,
+     "page": 1,
+     "total": 154574
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "kode_kab_kota": "6403"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2024-02-01",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "komoditas_id": 1,
+    "level": 2,
+    "harga": 15450,
+    "harga_provinsi": 15450,
+    "harga_nasional": 15450
+   },
+   "tanggal": [
+    "2024-02-01"
+   ],
+   "wilayah": [
+    "Kab. Berau"
+   ],
+   "komoditas": [
+    "Beras",
+    "Daging Ayam",
+    "Daging Ruminansia",
+    "Gula",
+    "Minyak Sawit"
+   ],
+   "meta": {
+    "totalCount": 34346,
+    "summary": null,
+    "meta": {
+     "last_page": 3435,
+     "page": 1,
+     "total": 34346
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "kode_kab_kota": "6403",
+    "tanggal": "2025-03-17"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "komoditas_id": 1,
+    "level": 2,
+    "harga": 14777.776666666667,
+    "harga_provinsi": 14778,
+    "harga_nasional": 14778
+   },
+   "tanggal": [
+    "2025-03-17"
+   ],
+   "wilayah": [
+    "Kab. Berau"
+   ],
+   "komoditas": [
+    "Beras",
+    "Daging Ayam",
+    "Daging Ruminansia",
+    "Gula",
+    "Minyak Sawit"
+   ],
+   "meta": {
+    "totalCount": 50,
+    "summary": null,
+    "meta": {
+     "last_page": 5,
+     "page": 1,
+     "total": 50
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "page": 2,
+    "per_page": 50,
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "komoditas_id": 27,
+    "level": 2,
+    "harga": 74766.66666666667,
+    "harga_provinsi": 74767,
+    "harga_nasional": 74767
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 154574,
+    "summary": null,
+    "meta": {
+     "last_page": 15458,
+     "page": 1,
+     "total": 154574
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-komoditas-public",
+   "param": {
+    "limit": 1000,
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "komoditas_id",
+    "komoditas",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional"
+   ],
+   "contoh": {
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "komoditas_id": 27,
+    "level": 2,
+    "harga": 74766.66666666667,
+    "harga_provinsi": 74767,
+    "harga_nasional": 74767
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 154574,
+    "summary": null,
+    "meta": {
+     "last_page": 15458,
+     "page": 1,
+     "total": 154574
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {},
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 6962727,
+    "created_at": "2025-01-19T22:50:12.720825+07:00",
+    "updated_at": "2025-01-19T22:50:12.720825+07:00",
+    "created_by": 2399,
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "11",
+    "nama_provinsi": "Aceh",
+    "kode_kab_kota": "1171",
+    "nama_kab_kota": "Kota Banda Aceh",
+    "pasar_id": 1083
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Banda Aceh"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Besi",
+    "Kayu",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 11590583,
+    "summary": null,
+    "meta": {
+     "last_page": 1159059,
+     "page": 1,
+     "total": 11590583
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 6963258,
+    "created_at": "2025-01-19T22:50:12.720825+07:00",
+    "updated_at": "2025-01-19T22:50:12.720825+07:00",
+    "created_by": 2399,
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "pasar_id": 1105
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 318534,
+    "summary": null,
+    "meta": {
+     "last_page": 31854,
+     "page": 1,
+     "total": 318534
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 7727880,
+    "created_at": "2025-03-17T13:59:57.605598+07:00",
+    "updated_at": "2025-03-17T13:59:57.605598+07:00",
+    "created_by": 2440,
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "pasar_id": null,
+    "pasar": null
+   },
+   "tanggal": [
+    "2025-03-17"
+   ],
+   "wilayah": [
+    "Kab. Berau"
+   ],
+   "komoditas": [
+    "Beras",
+    "Gula"
+   ],
+   "meta": {
+    "totalCount": 461,
+    "summary": null,
+    "meta": {
+     "last_page": 47,
+     "page": 1,
+     "total": 461
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "komoditas_id": 1
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 7727880,
+    "created_at": "2025-03-17T13:59:57.605598+07:00",
+    "updated_at": "2025-03-17T13:59:57.605598+07:00",
+    "created_by": 2440,
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "pasar_id": null,
+    "pasar": null
+   },
+   "tanggal": [
+    "2025-03-17"
+   ],
+   "wilayah": [
+    "Kab. Berau",
+    "Kab. Penajam Paser Utara"
+   ],
+   "komoditas": [
+    "Beras"
+   ],
+   "meta": {
+    "totalCount": 30,
+    "summary": null,
+    "meta": {
+     "last_page": 3,
+     "page": 1,
+     "total": 30
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 6963258,
+    "created_at": "2025-01-19T22:50:12.720825+07:00",
+    "updated_at": "2025-01-19T22:50:12.720825+07:00",
+    "created_by": 2399,
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "pasar_id": 1105
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 318534,
+    "summary": null,
+    "meta": {
+     "last_page": 31854,
+     "page": 1,
+     "total": 318534
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "tanggal_awal": "2025-03-01",
+    "tanggal_akhir": "2025-03-31",
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 6963258,
+    "created_at": "2025-01-19T22:50:12.720825+07:00",
+    "updated_at": "2025-01-19T22:50:12.720825+07:00",
+    "created_by": 2399,
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "pasar_id": 1105
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 318534,
+    "summary": null,
+    "meta": {
+     "last_page": 31854,
+     "page": 1,
+     "total": 318534
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "kode_kab_kota": "6403"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 2532548,
+    "created_at": "2024-05-28T10:58:30.977242+07:00",
+    "updated_at": "2024-05-28T10:58:30.977242+07:00",
+    "created_by": 2434,
+    "tanggal": "2024-02-01",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "pasar_id": 566
+   },
+   "tanggal": [
+    "2024-02-01"
+   ],
+   "wilayah": [
+    "Kab. Berau"
+   ],
+   "komoditas": [
+    "Beras",
+    "Daging Ayam",
+    "Daging Ruminansia",
+    "Gula",
+    "Minyak Sawit"
+   ],
+   "meta": {
+    "totalCount": 60328,
+    "summary": null,
+    "meta": {
+     "last_page": 6033,
+     "page": 1,
+     "total": 60328
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "kode_kab_kota": "6403",
+    "tanggal": "2025-03-17"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 7723224,
+    "created_at": "2025-03-17T13:59:57.194783+07:00",
+    "updated_at": "2025-03-17T13:59:57.194783+07:00",
+    "created_by": 2440,
+    "tanggal": "2025-03-17",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6403",
+    "nama_kab_kota": "Kab. Berau",
+    "pasar_id": 566
+   },
+   "tanggal": [
+    "2025-03-17"
+   ],
+   "wilayah": [
+    "Kab. Berau"
+   ],
+   "komoditas": [
+    "Beras",
+    "Gula"
+   ],
+   "meta": {
+    "totalCount": 88,
+    "summary": null,
+    "meta": {
+     "last_page": 9,
+     "page": 1,
+     "total": 88
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "page": 2,
+    "per_page": 50,
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 6963258,
+    "created_at": "2025-01-19T22:50:12.720825+07:00",
+    "updated_at": "2025-01-19T22:50:12.720825+07:00",
+    "created_by": 2399,
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "pasar_id": 1105
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 318534,
+    "summary": null,
+    "meta": {
+     "last_page": 31854,
+     "page": 1,
+     "total": 318534
+    }
+   }
+  },
+  {
+   "endpoint": "average-price-public",
+   "param": {
+    "limit": 1000,
+    "kode_provinsi": "64"
+   },
+   "status": 200,
+   "kunci": [
+    "data",
+    "totalCount",
+    "summary",
+    "meta"
+   ],
+   "n": 10,
+   "kolom": [
+    "id",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "creator",
+    "tanggal",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kab_kota",
+    "nama_kab_kota",
+    "pasar_id",
+    "pasar",
+    "komoditas_id",
+    "komoditas",
+    "variant_id",
+    "variant",
+    "level",
+    "harga",
+    "harga_provinsi",
+    "harga_nasional",
+    "origin_app",
+    "data_origin",
+    "origin_data_code",
+    "is_active"
+   ],
+   "contoh": {
+    "id": 6963258,
+    "created_at": "2025-01-19T22:50:12.720825+07:00",
+    "updated_at": "2025-01-19T22:50:12.720825+07:00",
+    "created_by": 2399,
+    "tanggal": "2024-01-03",
+    "kode_provinsi": "64",
+    "nama_provinsi": "Kalimantan Timur",
+    "kode_kab_kota": "6472",
+    "nama_kab_kota": "Kota Samarinda",
+    "pasar_id": 1105
+   },
+   "tanggal": [
+    "2024-01-03"
+   ],
+   "wilayah": [
+    "Kota Samarinda"
+   ],
+   "komoditas": [
+    "Baja Ringan",
+    "Benih",
+    "Besi",
+    "Paku",
+    "Triplek"
+   ],
+   "meta": {
+    "totalCount": 318534,
+    "summary": null,
+    "meta": {
+     "last_page": 31854,
+     "page": 1,
+     "total": 318534
+    }
+   }
+  }
+ ]
+}
