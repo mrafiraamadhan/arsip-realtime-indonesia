@@ -30,3 +30,4 @@ run_utc,sumber,status,diminta,berhasil,gagal,baris,berkas,catatan
 2026-12-16T07:58:38+00:00,bmkg_nowcast,ok,44,44,0,44,arsip/bmkg_nowcast/2026/12/2026-12-16_0758Z.jsonl.gz,"44 aktif di feed, 44 baru; "
 2026-12-16T18:52:09+00:00,bmkg_nowcast,ok,12,12,0,12,arsip/bmkg_nowcast/2026/12/2026-12-16_1852Z.jsonl.gz,"12 aktif di feed, 12 baru; "
 2026-12-17T00:52:28+00:00,bmkg_nowcast,ok,7,7,0,7,arsip/bmkg_nowcast/2026/12/2026-12-17_0052Z.jsonl.gz,"7 aktif di feed, 7 baru; "
+2026-12-17T07:06:49+00:00,bmkg_nowcast,ok,28,28,0,28,arsip/bmkg_nowcast/2026/12/2026-12-17_0706Z.jsonl.gz,"28 aktif di feed, 28 baru; "
