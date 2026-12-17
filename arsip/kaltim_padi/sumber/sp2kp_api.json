@@ -1559,11 +1559,11 @@
   },
   "https://api-sp2kp.kemendag.go.id/report/api/pemohon-data": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":10,\"created_at\":\"2024-04-29T14:08:09.990216+07:00\",\"updated_at\":\"2024-04-29T14:08:09.990216+07:00\",\"nama\":\"Febyolla\",\"email\":\"f***@gmail.com\",\"asal_lembaga\":\"Bank Indonesia\",\"jenis_laporan\":\"variant-daily\",\"start_date\":\"2023-01-01T00:00:00Z\",\"end_date\":\"2024-04-29T00:00:00Z\",\"is_approved\":true},{\"id\":11,\"created_at\":\"2024-04-29T18:43:13.411311+07:00\",\"updated_at\":\"2024-04-29T18:43:1"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/tableau/token": {
    "status": 401,
-   "awal": "{\"code\":\"unauthorized\",\"message\":\"Invalid or expired token\",\"status\":401}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/het-ha/latest": {
    "status": 400,
@@ -1583,7 +1583,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/hyperlink": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":15,\"created_at\":\"2026-08-28T10:02:07.209777+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"url\":\"http://127.0.0.1:8080/internal\",\"judul\":\"SSRF Test Hyperlink\",\"deskripsi\":\"test\",\"ilustrasi\":\"http://127.0.0.1:9090/\",\"is_published\":false}],\"totalCount\":1,\"summary\":null,\"meta\":{\"last_page\":1,\"page\":1,\"total\":1}}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/generate-perbandingan-harga-banting": {
    "status": 401,
@@ -1591,7 +1591,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/jenis-regulasi": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":1,\"created_at\":\"2024-07-02T15:52:37.021874+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Regulasi\"},{\"id\":2,\"created_at\":\"2024-07-02T15:52:59.434926+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Profil\"}],\"totalCount\":2,\"summary\":null,\"meta\":{\"last_page\":1,\"page\":1,\"total\":2}}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/export-pasar-induk-excel": {
    "status": 401,
@@ -1599,11 +1599,11 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/kategori-berita/": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":2,\"created_at\":\"2024-01-29T11:52:32.687948+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Video\"},{\"id\":1,\"created_at\":\"2024-01-18T17:02:46.215408+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Berita / Artikel\"}],\"totalCount\":2,\"summary\":null,\"meta\":{\"last_page\":1,\"page\":1,\"total\":2}}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/pemohon-data/": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":10,\"created_at\":\"2024-04-29T14:08:09.990216+07:00\",\"updated_at\":\"2024-04-29T14:08:09.990216+07:00\",\"nama\":\"Febyolla\",\"email\":\"f***@gmail.com\",\"asal_lembaga\":\"Bank Indonesia\",\"jenis_laporan\":\"variant-daily\",\"start_date\":\"2023-01-01T00:00:00Z\",\"end_date\":\"2024-04-29T00:00:00Z\",\"is_approved\":true},{\"id\":11,\"created_at\":\"2024-04-29T18:43:13.411311+07:00\",\"updated_at\":\"2024-04-29T18:43:1"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/harga-harian/excel-dashboard-report-pasar": {
    "status": 401,
@@ -1611,7 +1611,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/hyperlink/": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":15,\"created_at\":\"2026-08-28T10:02:07.209777+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"url\":\"http://127.0.0.1:8080/internal\",\"judul\":\"SSRF Test Hyperlink\",\"deskripsi\":\"test\",\"ilustrasi\":\"http://127.0.0.1:9090/\",\"is_published\":false}],\"totalCount\":1,\"summary\":null,\"meta\":{\"last_page\":1,\"page\":1,\"total\":1}}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/generate-history-harga-komoditas": {
    "status": 401,
@@ -1635,7 +1635,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/tentang": {
    "status": 200,
-   "awal": "{\"status\":\"success\",\"message\":\"Success retrieving record\",\"data\":{\"id\":1,\"created_at\":\"2026-02-26T15:53:47.208+07:00\",\"update_at\":\"2026-02-26T15:53:47.208+07:00\",\"judul\":\"tentang\",\"konten\":\"\\u003ch3\\u003e\\u003cstrong\\u003e\\u003cspan\\u003e1️⃣ Tentang SP2KP\\u003c/span\\u003e\\u003c/strong\\u003e\\u003c/h3\\u003e\\n\\u003cp\\u003e\\u003cspan\\u003e\\u003cstrong\\u003eSistem Pemantauan Pasar dan Kebutuhan Pokok ("
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/hnt/export-excel": {
    "status": 401,
@@ -1663,7 +1663,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/popup": {
    "status": 401,
-   "awal": "{\"code\":\"unauthorized\",\"message\":\"Invalid or expired token\",\"status\":401}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/generate-history-harga-variant": {
    "status": 401,
@@ -1679,7 +1679,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/regulasi/": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":6,\"created_at\":\"2025-09-04T23:40:19.466334+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"judul\":\"itsa bssn\",\"nomor\":\"123\",\"tahun\":2343,\"ilustrasi\":\"\",\"konten\":\"\\u003cp\\u003eitsa bssn\\u003c/p\\u003e\",\"berkas\":\"\",\"komoditas_id\":27,\"komoditas\":{\"id\":0,\"created_at\":\"0001-01-01T00:00:00Z\",\"updated_at\":\"0001-01-01T00:00:00Z\",\"kode\":\"\",\"kode_old\":\"\",\"nama\":\"\",\"deskripsi\":\"\",\"sequence\":0,\""
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/export-area-daily-excel": {
    "status": 401,
@@ -1695,11 +1695,11 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/berita": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":33,\"created_at\":\"2025-01-06T09:45:42.516981+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"kategori_berita_id\":1,\"kategori_berita\":{\"id\":1,\"created_at\":\"2024-01-18T17:02:46.215408+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Berita / Artikel\"},\"judul\":\"Perkembangan Harga Barang Kebutuhan Pokok Periode Desember 2024\",\"tanggal\":\"0001-01-01T07:07:12+07:07\",\"sumber_teks\":\"-\","
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/public/api/berita/": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":33,\"created_at\":\"2025-01-06T09:45:42.516981+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"kategori_berita_id\":1,\"kategori_berita\":{\"id\":1,\"created_at\":\"2024-01-18T17:02:46.215408+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Berita / Artikel\"},\"judul\":\"Perkembangan Harga Barang Kebutuhan Pokok Periode Desember 2024\",\"tanggal\":\"0001-01-01T07:07:12+07:07\",\"sumber_teks\":\"-\","
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/harga-harian/export-excel": {
    "status": 401,
@@ -1711,7 +1711,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/regulasi": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":6,\"created_at\":\"2025-09-04T23:40:19.466334+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"judul\":\"itsa bssn\",\"nomor\":\"123\",\"tahun\":2343,\"ilustrasi\":\"\",\"konten\":\"\\u003cp\\u003eitsa bssn\\u003c/p\\u003e\",\"berkas\":\"\",\"komoditas_id\":27,\"komoditas\":{\"id\":0,\"created_at\":\"0001-01-01T00:00:00Z\",\"updated_at\":\"0001-01-01T00:00:00Z\",\"kode\":\"\",\"kode_old\":\"\",\"nama\":\"\",\"deskripsi\":\"\",\"sequence\":0,\""
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/stok/export-excel-bapok-bulan": {
    "status": 401,
@@ -1739,7 +1739,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/kategori-berita": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":2,\"created_at\":\"2024-01-29T11:52:32.687948+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Video\"},{\"id\":1,\"created_at\":\"2024-01-18T17:02:46.215408+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Berita / Artikel\"}],\"totalCount\":2,\"summary\":null,\"meta\":{\"last_page\":1,\"page\":1,\"total\":2}}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/export-area-monthly-excel": {
    "status": 401,
@@ -1747,7 +1747,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/report/api/tableau/token-harga-public": {
    "status": 200,
-   "awal": "gZ0qAp98SQuXAYWWGtx1MA==:VkUjiSNrOu0H3dH0p4dPf3Fy"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/export-area-yearly-json": {
    "status": 401,
@@ -1755,7 +1755,7 @@
   },
   "https://api-sp2kp.kemendag.go.id/public/api/jenis-regulasi/": {
    "status": 200,
-   "awal": "{\"data\":[{\"id\":1,\"created_at\":\"2024-07-02T15:52:37.021874+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Regulasi\"},{\"id\":2,\"created_at\":\"2024-07-02T15:52:59.434926+07:00\",\"update_at\":\"0001-01-01T07:07:12+07:07\",\"nama\":\"Profil\"}],\"totalCount\":2,\"summary\":null,\"meta\":{\"last_page\":1,\"page\":1,\"total\":2}}"
+   "awal": "(dihapus: bukan data harga)"
   },
   "https://api-sp2kp.kemendag.go.id/report/api/average-price/export-variant-yearly-excel": {
    "status": 401,
