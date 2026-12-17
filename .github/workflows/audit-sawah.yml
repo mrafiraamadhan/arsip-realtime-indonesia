@@ -1,0 +1,72 @@
+name: Galeri audit peta sawah (manual)
+
+# Potongan Sentinel-2 dan deret VH Sentinel-1 untuk titik sampel di arsip/kaltim_padi/audit/sampel_audit.csv.
+# Hasil: artefak "galeri-audit" berisi lembar PNG (12 titik per lembar).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rencana:
+    runs-on: ubuntu-24.04
+    outputs:
+      blok: ${{ steps.r.outputs.blok }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy rasterio shapely
+      - id: r
+        run: echo "blok=$(python tools/galeri_audit.py rencana)" >> "$GITHUB_OUTPUT"
+
+  blok:
+    needs: rencana
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        blok: ${{ fromJSON(needs.rencana.outputs.blok) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q pystac-client planetary-computer rasterio numpy shapely requests
+      - run: python tools/galeri_audit.py blok --id ${{ matrix.blok }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: galeri-${{ matrix.blok }}
+          path: hasil_audit/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  lembar:
+    needs: blok
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy matplotlib rasterio shapely
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: galeri-*
+          path: hasil_audit/
+          merge-multiple: true
+      - run: python tools/galeri_audit.py lembar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: galeri-audit
+          path: |
+            hasil_audit/lembar_*.png
+            hasil_audit/galeri_*.npz
+          retention-days: 30
