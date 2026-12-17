@@ -1,0 +1,76 @@
+{
+ "bps_brs": {
+  "https://kaltim.bps.go.id/en/pressrelease/2026/02/02/1227/in-2025-the-rice-harvest-area-will-reach-66-52-thousand-hectares-with-rice-production-of-270-87-thousand-tons-of-dry-milled-grain-gkg-.html": {
+   "status": 403,
+   "tautan": 0
+  },
+  "https://kaltim.bps.go.id/id/pressrelease/2026/02/02/1227/luas-panen-dan-produksi-padi-di-provinsi-kalimantan-timur-2025--angka-tetap-.html": {
+   "status": 403,
+   "tautan": 0
+  }
+ },
+ "pihps": {
+  "kaltim": [
+   {
+    "id": 23,
+    "name": "Kalimantan Timur"
+   }
+  ],
+  "pt1": {
+   "nama": "Pasar Tradisional",
+   "komoditas": [
+    "Beras",
+    "Beras Kualitas Bawah I",
+    "Beras Kualitas Bawah II",
+    "Beras Kualitas Medium I",
+    "Beras Kualitas Medium II",
+    "Beras Kualitas Super I",
+    "Beras Kualitas Super II"
+   ],
+   "potongan": 14
+  },
+  "pt2": {
+   "nama": "Pasar Modern",
+   "komoditas": [
+    "Beras",
+    "Beras Kualitas Bawah I",
+    "Beras Kualitas Bawah II",
+    "Beras Kualitas Medium I",
+    "Beras Kualitas Medium II",
+    "Beras Kualitas Super I",
+    "Beras Kualitas Super II"
+   ],
+   "potongan": 14
+  },
+  "pt3": {
+   "nama": "Pedagang Besar",
+   "komoditas": [
+    "Beras",
+    "Beras Kualitas Bawah I",
+    "Beras Kualitas Bawah II",
+    "Beras Kualitas Medium I",
+    "Beras Kualitas Medium II",
+    "Beras Kualitas Super I",
+    "Beras Kualitas Super II"
+   ],
+   "potongan": 14
+  },
+  "pt4": {
+   "nama": "Produsen",
+   "komoditas": [
+    "Beras",
+    "Beras Kualitas Bawah I",
+    "Beras Kualitas Bawah II",
+    "Beras Kualitas Medium I",
+    "Beras Kualitas Medium II",
+    "Beras Kualitas Super I",
+    "Beras Kualitas Super II"
+   ],
+   "potongan": 14
+  }
+ },
+ "sp2kp": {
+  "skrip": 145,
+  "temuan": 9
+ }
+}
