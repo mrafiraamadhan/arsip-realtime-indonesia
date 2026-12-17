@@ -1,0 +1,376 @@
+{
+ "pihps": {
+  "url": "https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalDaerah",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "bytes": 47052,
+  "skrip": [
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/jquery.js",
+    "status": 200,
+    "bytes": 267194,
+    "temuan": 2
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/cldr.js",
+    "status": 200,
+    "bytes": 17817,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/cldr/event.js",
+    "status": 200,
+    "bytes": 18598,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/cldr/supplemental.js",
+    "status": 200,
+    "bytes": 2403,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/cldr/unresolved.js",
+    "status": 200,
+    "bytes": 4037,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/globalize.js",
+    "status": 200,
+    "bytes": 10909,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/globalize/message.js",
+    "status": 200,
+    "bytes": 61904,
+    "temuan": 1
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/globalize/number.js",
+    "status": 200,
+    "bytes": 46023,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/globalize/currency.js",
+    "status": 200,
+    "bytes": 17391,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/globalize/date.js",
+    "status": 200,
+    "bytes": 75672,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/jszip.js",
+    "status": 200,
+    "bytes": 366262,
+    "temuan": 1
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/dx.all.js",
+    "status": 200,
+    "bytes": 4732696,
+    "temuan": 3
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/vectormap-data/dataIndonesia.js",
+    "status": 200,
+    "bytes": 1157568,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/aspnet/dx.aspnet.data.js",
+    "status": 200,
+    "bytes": 12817,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/aspnet/dx.aspnet.mvc.js",
+    "status": 200,
+    "bytes": 8937,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/dx.messages.id.js",
+    "status": 200,
+    "bytes": 18019,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/devextreme/Local_indo.js",
+    "status": 200,
+    "bytes": 1058052,
+    "temuan": 1
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/plugins.js",
+    "status": 200,
+    "bytes": 607745,
+    "temuan": 5
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/js/functions.js",
+    "status": 200,
+    "bytes": 134604,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.bi.go.id/hargapangan/assets/js/sweetalert2.all.js",
+    "status": 200,
+    "bytes": 104080,
+    "temuan": 0
+   }
+  ],
+  "endpoint": [
+   "/hargapangan/Home",
+   "/hargapangan/Informasi/FAQ",
+   "/hargapangan/Informasi/Tutorial",
+   "/hargapangan/TabelHarga/PasarModernDaerah",
+   "/hargapangan/TabelHarga/PasarModernKomoditas",
+   "/hargapangan/TabelHarga/PasarTradisionalDaerah",
+   "/hargapangan/TabelHarga/PasarTradisionalKomoditas",
+   "/hargapangan/TabelHarga/PedagangBesarDaerah",
+   "/hargapangan/TabelHarga/PedagangBesarKomoditas",
+   "/hargapangan/TabelHarga/ProdusenDaerah",
+   "/hargapangan/TabelHarga/ProdusenKomoditas",
+   "/hargapangan/WebSite/TabelHarga/GetChartDaerah",
+   "/hargapangan/WebSite/TabelHarga/GetGridDataDaerah",
+   "/hargapangan/WebSite/TabelHarga/GetRefCommodityAndCategory",
+   "/hargapangan/WebSite/TabelHarga/GetRefMarket",
+   "/hargapangan/WebSite/TabelHarga/GetRefPriceType",
+   "/hargapangan/WebSite/TabelHarga/GetRefProvince",
+   "/hargapangan/WebSite/TabelHarga/GetRefRegency",
+   "/hargapangan/Website",
+   "/hargapangan/Website/Home/Login",
+   "/hargapangan/Website/Home/Logout",
+   "/hargapangan/assets/fonts/fonts.css",
+   "/hargapangan/assets/js/sweetalert2.all.js",
+   "/hargapangan/assets/plugins/font-awesome/css/font-awesome.css",
+   "/hargapangan/css/animate.css",
+   "/hargapangan/css/bootstrap.css",
+   "/hargapangan/css/dark.css",
+   "/hargapangan/css/devextreme/dx.common.css",
+   "/hargapangan/css/devextreme/dx.generic.custom-scheme.css",
+   "/hargapangan/css/devextreme/dx.light.css",
+   "/hargapangan/css/font-icons.css",
+   "/hargapangan/css/magnific-popup.css",
+   "/hargapangan/css/swiper.css",
+   "/hargapangan/home/index",
+   "/hargapangan/images/appstore.svg",
+   "/hargapangan/images/googleplay.svg",
+   "/hargapangan/images/logo.png",
+   "/hargapangan/images/user.png",
+   "/hargapangan/js/devextreme/Local_indo.js",
+   "/hargapangan/js/devextreme/aspnet/dx.aspnet.data.js",
+   "/hargapangan/js/devextreme/aspnet/dx.aspnet.mvc.js",
+   "/hargapangan/js/devextreme/cldr.js",
+   "/hargapangan/js/devextreme/cldr/event.js",
+   "/hargapangan/js/devextreme/cldr/supplemental.js",
+   "/hargapangan/js/devextreme/cldr/unresolved.js",
+   "/hargapangan/js/devextreme/dx.all.js",
+   "/hargapangan/js/devextreme/dx.messages.id.js",
+   "/hargapangan/js/devextreme/globalize.js",
+   "/hargapangan/js/devextreme/globalize/currency.js",
+   "/hargapangan/js/devextreme/globalize/date.js",
+   "/hargapangan/js/devextreme/globalize/message.js",
+   "/hargapangan/js/devextreme/globalize/number.js",
+   "/hargapangan/js/devextreme/jquery.js",
+   "/hargapangan/js/devextreme/jszip.js",
+   "/hargapangan/js/devextreme/vectormap-data/dataIndonesia.js",
+   "/hargapangan/js/functions.js",
+   "/hargapangan/js/plugins.js",
+   "/hargapangan/style.css",
+   "http://icu-project.org/apiref/icu4j/com/ibm/icu/text/MessageFormat.html",
+   "http://nodejs.org/api/stream.html",
+   "http://www.bevoelkerungsschutz-portal.de/SharedDocs/Downloads/DE/Broschueren/2008/Regional_und_Minderheitensprachen.pdf",
+   "https://api.dribbble.com/v1",
+   "https://api.flickr.com/services/feeds/",
+   "https://api.instagram.com/v1",
+   "https://apps.apple.com/id/app/harga-pangan-pihps-nasional/id6467722855",
+   "https://bit.ly/getsizebug1",
+   "https://getbootstrap.com/",
+   "https://jsperf.com/getall-vs-sizzle/2",
+   "https://maps.google.com/maps/api/staticmap?",
+   "https://maps.googleapis.com/maps/api/js?callback=",
+   "https://play.google.com/store/apps/details?id=com.pihps.hargapangan&hl=id",
+   "https://web.archive.org/web/20141116233347/http://fluidproject.org/blog/2008/01/09/getting-setting-and-removing-tabindex-values-with-javascript/",
+   "https://www.bing.com/api/maps/mapcontrol?callback="
+  ],
+  "tautan_unduh": []
+ },
+ "panelharga": {
+  "url": "https://panelharga.badanpangan.go.id/",
+  "status": null,
+  "content_type": "ConnectTimeout",
+  "bytes": 0,
+  "skrip": [],
+  "endpoint": [],
+  "tautan_unduh": []
+ },
+ "sp2kp": {
+  "url": "https://sp2kp.kemendag.go.id/",
+  "status": 200,
+  "content_type": "text/html;charset=utf-8",
+  "bytes": 137233,
+  "skrip": [
+   {
+    "src": "https://www.google.com/recaptcha/api.js",
+    "status": 200,
+    "bytes": 976,
+    "temuan": 1
+   },
+   {
+    "src": "https://www.google.com/recaptcha/enterprise.js",
+    "status": 200,
+    "bytes": 1066,
+    "temuan": 0
+   },
+   {
+    "src": "https://code.highcharts.com/maps/highmaps.js",
+    "status": 403,
+    "bytes": 15,
+    "temuan": 0
+   },
+   {
+    "src": "https://code.highcharts.com/maps/modules/exporting.js",
+    "status": 403,
+    "bytes": 15,
+    "temuan": 0
+   },
+   {
+    "src": "https://code.highcharts.com/maps/modules/offline-exporting.js",
+    "status": 403,
+    "bytes": 15,
+    "temuan": 0
+   },
+   {
+    "src": "https://code.highcharts.com/maps/modules/accessibility.js",
+    "status": 403,
+    "bytes": 15,
+    "temuan": 0
+   },
+   {
+    "src": "https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js",
+    "status": 200,
+    "bytes": 331027,
+    "temuan": 0
+   },
+   {
+    "src": "https://sp2kp.kemendag.go.id/_nuxt/8gZR2n-_.js",
+    "status": 200,
+    "bytes": 1976687,
+    "temuan": 30
+   }
+  ],
+  "endpoint": [
+   "/admin/laporan-data/harga-kontributor",
+   "/admin/laporan/harga-nasional-tertimbang",
+   "/admin/master-komoditi/komoditas",
+   "/admin/master-komoditi/komoditas/create",
+   "/admin/master-komoditi/order-komoditas",
+   "/admin/master-komoditi/order-komoditas/create",
+   "/admin/master-komoditi/tipe-komoditas",
+   "/admin/master-komoditi/tipe-komoditas/create",
+   "/admin/master-tipe-referensi-harga",
+   "/admin/penutupan-harga/penutupan-harga-nasional",
+   "/admin/penutupan-harga/penutupan-semua-harga-banting",
+   "/admin/penutupan-harga/penutupan-semua-harga-bapok",
+   "/admin/transaksi-analisa-perkembangan-harga",
+   "/admin/transaksi-analisa-perkembangan-harga/create",
+   "/admin/transaksi-catatan-harga-harian",
+   "/admin/transaksi-harga-eceran-dan-acuan",
+   "/admin/transaksi-harga-harian",
+   "/admin/transaksi-harga-internasional",
+   "/admin/transaksi-referensi-harga",
+   "/admin/transaksi-verifikasi-harga",
+   "/api/intranet",
+   "/api/satudata",
+   "/embed/harga_kontributor",
+   "/statistik/tabulasi-harga",
+   "https://api-sp2kp.kemendag.go.id/auth/api",
+   "https://api-sp2kp.kemendag.go.id/master/api/waktu-server",
+   "https://code.highcharts.com/maps/modules/exporting.js",
+   "https://code.highcharts.com/maps/modules/offline-exporting.js",
+   "https://getbootstrap.com/",
+   "https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js",
+   "https://recaptcha.net/recaptcha/api.js",
+   "https://www.google.com/recaptcha/api.js",
+   "https://www.google.com/recaptcha/api2/"
+  ],
+  "tautan_unduh": []
+ },
+ "bapanas_produsen": {
+  "url": "https://data.badanpangan.go.id/datasetpublications/n9c/rata-rata-harga-pangan-bulanan-produsen-provinsi",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "bytes": 8000000,
+  "skrip": [
+   {
+    "src": "https://data.badanpangan.go.id/vendor/jquery/jquery-3.6.4.min.js",
+    "status": 200,
+    "bytes": 89795,
+    "temuan": 0
+   },
+   {
+    "src": "https://www.google.com/recaptcha/api.js?hl=&render=6LdJc24qAAAAAIRwYBjrvzhP7rQNsNxkTW80NcbC",
+    "status": 200,
+    "bytes": 1010,
+    "temuan": 1
+   },
+   {
+    "src": "https://data.badanpangan.go.id/build/assets/app-frontend-b9hUUYZd.js",
+    "status": 200,
+    "bytes": 111676,
+    "temuan": 0
+   },
+   {
+    "src": "https://data.badanpangan.go.id/build/assets/dataset-chart-Bu7NbqA6.js",
+    "status": 200,
+    "bytes": 540124,
+    "temuan": 0
+   }
+  ],
+  "endpoint": [
+   "https://data.badanpangan.go.id/build/assets/dataset-chart-Bu7NbqA6.js",
+   "https://data.badanpangan.go.id/datasetpublications",
+   "https://data.badanpangan.go.id/datasetpublications/n9c/rata-rata-harga-pangan-bulanan-produsen-provinsi",
+   "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.csv/csv",
+   "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.json/json/json",
+   "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.xlsx/xlsx",
+   "https://www.google.com/recaptcha/api.js?hl=&render=6LdJc24qAAAAAIRwYBjrvzhP7rQNsNxkTW80NcbC",
+   "https://www.google.com/recaptcha/api2/"
+  ],
+  "tautan_unduh": [
+   "https://data.badanpangan.go.id/datasetpublications",
+   "https://data.badanpangan.go.id/datasetpublications/n9c/rata-rata-harga-pangan-bulanan-produsen-provinsi",
+   "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.csv/csv",
+   "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.json/json/json",
+   "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.xlsx/xlsx"
+  ]
+ },
+ "unduhan_bapanas": [
+  {
+   "url": "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.csv/csv",
+   "status": 200,
+   "content_type": "text/csv; charset=utf-8",
+   "bytes": 816284
+  },
+  {
+   "url": "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.json/json/json",
+   "status": 200,
+   "content_type": "text/plain; charset=utf-8",
+   "bytes": 1364810
+  },
+  {
+   "url": "https://data.badanpangan.go.id/download/document/dataset/308/1777260082.xlsx/xlsx",
+   "status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 305155
+  }
+ ]
+}
