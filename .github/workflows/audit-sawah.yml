@@ -1,12 +1,12 @@
 name: Galeri audit peta sawah (manual)
 
 # Potongan Sentinel-2 dan deret VH Sentinel-1 untuk titik sampel di arsip/kaltim_padi/audit/sampel_audit.csv.
-# Hasil: artefak "galeri-audit" berisi lembar PNG (12 titik per lembar).
+# Hasil: lembar PNG (12 titik per lembar) dan data potongan, disimpan ke arsip/kaltim_padi/audit/galeri/.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   rencana:
@@ -63,10 +63,8 @@ jobs:
           path: hasil_audit/
           merge-multiple: true
       - run: python tools/galeri_audit.py lembar
-      - uses: actions/upload-artifact@v4
-        with:
-          name: galeri-audit
-          path: |
-            hasil_audit/lembar_*.png
-            hasil_audit/galeri_*.npz
-          retention-days: 30
+      - name: Simpan
+        run: |
+          rm -rf arsip/kaltim_padi/audit/galeri && mkdir -p arsip/kaltim_padi/audit/galeri
+          cp hasil_audit/lembar_*.png hasil_audit/galeri_*.npz arsip/kaltim_padi/audit/galeri/
+          bash tools/simpan.sh "audit-sawah"
