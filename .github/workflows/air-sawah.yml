@@ -1,0 +1,62 @@
+name: Lapisan air dan ketinggian sawah (manual)
+
+# Copernicus DEM GLO-30 dan JRC Global Surface Water untuk piksel peta sawah.
+# Hasil: arsip/kaltim_padi/air/air_R_C.npz
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rencana:
+    runs-on: ubuntu-24.04
+    outputs:
+      blok: ${{ steps.r.outputs.blok }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy rasterio shapely
+      - id: r
+        run: echo "blok=$(python tools/air_sawah.py rencana)" >> "$GITHUB_OUTPUT"
+
+  blok:
+    needs: rencana
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        blok: ${{ fromJSON(needs.rencana.outputs.blok) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q pystac-client planetary-computer rasterio numpy scipy shapely requests
+      - run: python tools/air_sawah.py blok --id ${{ matrix.blok }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: air-${{ matrix.blok }}
+          path: hasil_air/
+          retention-days: 7
+
+  simpan:
+    needs: blok
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: air-*
+          path: hasil_air/
+          merge-multiple: true
+      - name: Simpan
+        run: |
+          mkdir -p arsip/kaltim_padi/air
+          cp hasil_air/air_*.npz arsip/kaltim_padi/air/
+          bash tools/simpan.sh "air-sawah"
