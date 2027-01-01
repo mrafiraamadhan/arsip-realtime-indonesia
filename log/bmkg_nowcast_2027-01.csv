@@ -1,0 +1,2 @@
+run_utc,sumber,status,diminta,berhasil,gagal,baris,berkas,catatan
+2027-01-01T02:41:28+00:00,bmkg_nowcast,ok,17,17,0,17,arsip/bmkg_nowcast/2027/01/2027-01-01_0241Z.jsonl.gz,"17 aktif di feed, 17 baru; "
